@@ -1036,3 +1036,315 @@ const FINDER_GOALS = {
     tip: 'Do not seal the A1 in a hot enclosure (its mainboard is passively cooled). For occasional car parts, try white PETG-CF in shaded spots, or use an enclosed printer.'
   }
 };
+
+// ================= INTERACTIVE A1 ANATOMY HOTSPOTS =================
+const ANATOMY_HOTSPOTS = [
+  {
+    id: 'toolhead',
+    num: 1,
+    x: 38.5,
+    y: 45,
+    name: 'Toolhead & Quick-Swap Hotend',
+    tag: '300 °C All-Metal',
+    summary: 'Direct-drive extruder with a magnetic 30-second quick-swap hotend, active flow-rate pressure sensor, and built-in filament cutter.',
+    careRule: 'Inspect the black silicone sock weekly. Brush extruder gears & check cutter blade monthly. Use Hardened Steel hotends for CF & Glow.',
+    proTip: 'If a hotend feels glued in from residual plastic, heat to 200–220 °C before releasing the metal clip—never pry it cold!',
+    jumpTab: 'cheatsheet',
+    jumpLabel: 'Explore Nozzle Sizes →'
+  },
+  {
+    id: 'x-rail',
+    num: 2,
+    x: 28,
+    y: 48,
+    name: 'X-Axis Linear Rail',
+    tag: 'OIL ONLY • Monthly',
+    summary: 'Precision steel linear guide rail carrying the toolhead at up to 500 mm/s and 10,000 mm/s² acceleration.',
+    careRule: 'Wipe dust off monthly and apply thin Lubricating OIL ONLY. Bambu Lab strictly prohibits thick grease on the X-axis linear rail.',
+    proTip: 'Slide the toolhead gently left-to-right 3–5 times with power off after applying oil to coat the internal bearings evenly.',
+    jumpTab: 'maintenance',
+    jumpLabel: 'Open Maintenance Guide →'
+  },
+  {
+    id: 'z-screw',
+    num: 3,
+    x: 23.5,
+    y: 31,
+    name: 'Z-Axis Lead Screws',
+    tag: 'GREASE • Every 3 Mo',
+    summary: 'Dual vertical threaded lead screws that raise and lower the X-gantry with micron-level precision.',
+    careRule: 'Wipe old dark residue and apply a thin vertical bead of Lubricating GREASE every ~3 months, then home Z to distribute it.',
+    proTip: 'If you top-mount the AMS lite onto the gantry, always install the 3D-printed rear Z-axis stiffeners to prevent wobble on tall prints.',
+    jumpTab: 'maintenance',
+    jumpLabel: 'See Lubrication Steps →'
+  },
+  {
+    id: 'heatbed',
+    num: 4,
+    x: 40,
+    y: 74,
+    name: 'Textured PEI Heatbed & Y-Axis',
+    tag: '100 °C Max • Weekly Wash',
+    summary: '256 × 256 mm magnetic spring-steel Textured PEI plate on dual Y-axis guide rails underneath.',
+    careRule: 'Wash the PEI plate weekly with warm water + plain dish soap (never touch with oily fingers!). Lubricate Y-axis rails underneath with OIL ONLY.',
+    proTip: 'Wait until the bed cools before flexing prints off. Always clear stray filament purges from underneath the bed so they don’t jam the Y-belt.',
+    jumpTab: 'troubleshooting',
+    jumpLabel: 'Adhesion & First-Layer Fixes →'
+  },
+  {
+    id: 'wiper',
+    num: 5,
+    x: 22.5,
+    y: 55,
+    name: 'Purge Wiper & Left Chute',
+    tag: 'Print a Poop Bucket!',
+    summary: 'Cleans the nozzle tip and flicks purged filament ("poop") off the left side of the X-axis during filament swaps.',
+    careRule: 'Clear stuck purge strings before prints and inspect the rubber wiper pad for tears every ~100 hours.',
+    proTip: 'Your very first A1 upgrade print should be a side Purge Bin ("Poop Bucket") with a deflector so purges don’t fly onto your desk or under the bed.',
+    jumpTab: 'accessories',
+    jumpLabel: 'See Printable Add-ons →'
+  },
+  {
+    id: 'ptfe-hub',
+    num: 6,
+    x: 47,
+    y: 12,
+    name: 'PTFE Guide Tubes & 4-in-1 Hub',
+    tag: 'Replace ~Every 2 Mo',
+    summary: 'Low-friction PTFE tubing routing up to 4 spools from the AMS lite smoothly into the 4-in-1 Filament Hub above the extruder.',
+    careRule: 'Inspect for kinks, cloudiness, or internal wear; Bambu recommends replacing PTFE tubes every ~2 months under regular use.',
+    proTip: 'Keep the PTFE bundle arcing gently with zero tight bends when the gantry reaches max Z height to prevent AMS feeding errors.',
+    jumpTab: 'troubleshooting',
+    jumpLabel: 'Fix AMS Feeding Errors →'
+  },
+  {
+    id: 'ams-lite',
+    num: 7,
+    x: 70,
+    y: 50,
+    name: 'AMS lite 4-Spool System',
+    tag: 'Open Air • 4 Colors',
+    summary: 'Automatic Material System with RFID auto-detection for Bambu spools, 4-color multi-material printing, and automatic spool runout failover.',
+    careRule: 'Blow dust out of the 4 inlet funnels monthly and check the 3 rotary spool claws for smooth spring retraction.',
+    proTip: 'AMS lite is open air—store PETG, TPU, and PVA in airtight dry boxes when idle. Never feed soft TPU 95A or abrasive Glow/PETG-CF through it!',
+    jumpTab: 'filaments',
+    jumpLabel: 'Check Filament Compatibility →'
+  }
+];
+
+// ================= INTERACTIVE NOZZLE SIZE DATA =================
+const NOZZLE_SIZES = [
+  {
+    id: '0.2',
+    size: '0.2 mm',
+    steel: 'Stainless Steel',
+    badge: 'Ultra Detail',
+    orificePx: 10,
+    detailScore: 98,
+    speedScore: 22,
+    strengthScore: 45,
+    layerRange: '0.06 – 0.14 mm',
+    bestFor: 'Tabletop miniatures, tiny text, jewelry molds, lithophanes, fine logos.',
+    safe: ['PLA Basic', 'PLA Matte', 'PLA Silk', 'PETG Basic'],
+    avoid: ['PLA-CF', 'PETG-CF', 'PLA Wood', 'PLA Marble', 'PLA Sparkle', 'PLA Glow'],
+    note: 'Delivers near-resin surface smoothness, but prints take 2–3× longer. Any particle-filled filament will clog a 0.2 mm orifice almost instantly.'
+  },
+  {
+    id: '0.4',
+    size: '0.4 mm',
+    steel: 'Stainless (Stock) / Hardened (Upgrade)',
+    badge: 'Daily Driver',
+    orificePx: 18,
+    detailScore: 80,
+    speedScore: 72,
+    strengthScore: 75,
+    layerRange: '0.08 – 0.28 mm',
+    bestFor: '90% of everyday prints: toys, organizers, brackets, multi-color AMS lite models.',
+    safe: ['All PLA', 'All PETG', 'TPU 95A / AMS', 'PVA', 'CF & Glow (Hardened Only)'],
+    avoid: ['CF / Glow on Stock Stainless (wears fast)'],
+    note: 'The sweet spot of speed, crisp detail, and strength. Upgrading to the 0.4 mm Hardened Steel hotend unlocks PLA-CF, PETG-CF, and Glow with zero wear.'
+  },
+  {
+    id: '0.6',
+    size: '0.6 mm',
+    steel: 'Hardened Steel',
+    badge: 'Fast & Tough',
+    orificePx: 27,
+    detailScore: 58,
+    speedScore: 90,
+    strengthScore: 94,
+    layerRange: '0.18 – 0.42 mm',
+    bestFor: 'Structural brackets, CF/Wood/Glow filaments, large Gridfinity bins, workshop jigs.',
+    safe: ['PLA-CF', 'PETG-CF', 'PLA Wood / Marble / Glow', 'PETG HF', 'PLA'],
+    avoid: ['Tiny 28 mm miniatures or sub-2 mm text'],
+    note: 'Ships in Hardened Steel by default. Thick extrusion lines boost part strength dramatically and virtually eliminate clogs with carbon-fiber or wood filaments.'
+  },
+  {
+    id: '0.8',
+    size: '0.8 mm',
+    steel: 'Hardened Steel',
+    badge: 'Heavy Draft',
+    orificePx: 36,
+    detailScore: 34,
+    speedScore: 98,
+    strengthScore: 98,
+    layerRange: '0.24 – 0.56 mm',
+    bestFor: 'Huge storage totes, thick single-wall Spiral Vase planters, rapid chunky prototypes.',
+    safe: ['PLA Basic / Matte', 'PETG Basic / HF', 'PLA-CF', 'PETG-CF'],
+    avoid: ['Fine snap-fit tolerances & small intricate parts'],
+    note: 'Blazing fast for large functional shells and super-sturdy vase-mode lamp shades or planters with visible, bold architectural layer lines.'
+  }
+];
+
+// ================= VISUAL SVG DEFECT DIAGRAMS FOR TROUBLESHOOTING =================
+const DEFECT_SVGS = {
+  0: `<svg viewBox="0 0 120 72" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="54" width="104" height="8" rx="2" fill="#334155"/>
+        <path d="M22 54 C30 54 34 45 42 45 L78 45 C86 45 90 54 98 54" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="3 3"/>
+        <path d="M24 44 L96 44 L96 30 L24 30 Z" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="2"/>
+        <path d="M24 44 Q18 44 16 36 L24 30" fill="#f43f5e" fill-opacity="0.35" stroke="#fb7185" stroke-width="2"/>
+        <path d="M96 44 Q102 44 104 36 L96 30" fill="#f43f5e" fill-opacity="0.35" stroke="#fb7185" stroke-width="2"/>
+        <path d="M14 48 L22 40 M106 48 L98 40" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`,
+  1: `<svg viewBox="0 0 120 72" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="48" y="8" width="24" height="20" rx="3" fill="#475569" stroke="#94a3b8" stroke-width="1.8"/>
+        <path d="M52 28 L68 28 L63 38 L57 38 Z" fill="#f59e0b"/>
+        <path d="M40 44 C36 35 48 30 60 34 C74 28 86 38 80 49 C76 58 64 62 52 59 C40 57 38 51 40 44 Z" fill="#f43f5e" fill-opacity="0.35" stroke="#fb7185" stroke-width="2.2"/>
+        <circle cx="55" cy="46" r="4" fill="#fda4af" fill-opacity="0.5"/>
+        <circle cx="68" cy="43" r="3" fill="#fda4af" fill-opacity="0.5"/>
+      </svg>`,
+  2: `<svg viewBox="0 0 120 72" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="58" width="92" height="6" rx="2" fill="#334155"/>
+        <rect x="24" y="18" width="16" height="40" rx="2" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="80" y="18" width="16" height="40" rx="2" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+        <path d="M40 24 Q60 28 80 23 M40 33 Q60 39 80 32 M40 43 Q60 46 80 41 M40 51 Q60 55 80 50" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>`,
+  3: `<svg viewBox="0 0 120 72" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="34" cy="38" r="20" stroke="#64748b" stroke-width="2.5" fill="#0f172a"/>
+        <circle cx="34" cy="38" r="7" stroke="#34d399" stroke-width="2"/>
+        <path d="M48 22 C66 8 76 48 90 22 C96 12 104 26 106 38" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="76" cy="31" r="7" fill="#f43f5e" fill-opacity="0.25" stroke="#fb7185" stroke-width="2"/>
+        <path d="M73 28 L79 34 M79 28 L73 34" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`,
+  4: `<svg viewBox="0 0 120 72" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="44" y="10" width="32" height="32" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M52 42 L68 42 L63 54 L57 54 Z" fill="#f59e0b"/>
+        <path d="M30 26 L40 26 M80 26 L90 26" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M55 60 Q60 56 65 60 M52 65 Q60 60 68 65" stroke="#fb7185" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>`,
+  5: `<svg viewBox="0 0 120 72" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="58" width="92" height="6" rx="2" fill="#334155"/>
+        <rect x="34" y="38" width="44" height="20" rx="2" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="2"/>
+        <rect x="48" y="18" width="44" height="20" rx="2" fill="#f43f5e" fill-opacity="0.25" stroke="#fb7185" stroke-width="2"/>
+        <path d="M36 28 L44 28 M41 25 L44 28 L41 31" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`
+};
+
+// ================= BAMBU STUDIO (WINDOWS) INTERACTIVE SETTINGS RECIPES =================
+const STUDIO_GOALS = {
+  display: {
+    label: 'Display / Decor / Figurines',
+    icon: '🎨',
+    quality: { layerHeight: '0.16 mm (or 0.12 mm high detail)', initialLayer: '0.20 mm', seam: 'Aligned or Back', wallGen: 'Arachne (crisp fine detail)', wallOrder: 'Inner/Outer', ironing: 'Top surfaces (30 mm/s, 15% flow) for flat tops' },
+    strength: { walls: '2 – 3 Wall Loops', topBottom: '5 Top / 3 Bottom layers', infillDensity: '10 – 15%', infillPattern: 'Gyroid or Cross Hatch (never Grid!)' },
+    speed: { outerWall: '120 – 150 mm/s (cleaner than default 200)', innerWall: '250 mm/s', firstLayer: '50 mm/s', overhangs: 'Slow down for overhangs: ON' },
+    support: { type: 'Tree (Auto) — Tree Slim', angle: '30° Threshold', topZ: '0.20 mm (same material) / 0.00 mm (interface)', interfaceLayers: '2 layers' },
+    adhesion: { brim: 'Auto (5 mm Outer Brim if small footprint)', brimGap: '0.12 mm (peels off cleanly)' },
+    note: 'Enable Variable Layer Height in the top toolbar to automatically smooth rounded heads/domes down to 0.08 mm while keeping straight walls fast.'
+  },
+  functional: {
+    label: 'Functional / Brackets / Hooks',
+    icon: '💪',
+    quality: { layerHeight: '0.20 mm', initialLayer: '0.20 mm', seam: 'Aligned', wallGen: 'Classic or Arachne', wallOrder: 'Inner/Outer (strongest overhangs)', ironing: 'OFF' },
+    strength: { walls: '4 – 5 Wall Loops (strength comes from walls!)', topBottom: '5 Top / 4 Bottom layers', infillDensity: '20 – 30%', infillPattern: 'Gyroid (strong in all directions)' },
+    speed: { outerWall: '120 – 150 mm/s', innerWall: '200 – 250 mm/s', firstLayer: '45 mm/s', overhangs: 'Slow down for overhangs: ON' },
+    support: { type: 'Normal (Auto) or Tree (Auto)', angle: '30° Threshold', topZ: '0.20 mm', interfaceLayers: '2 layers' },
+    adhesion: { brim: '5 mm Outer Brim for long straight edges', brimGap: '0.10 mm' },
+    note: 'Adding 2 extra Wall Loops adds far more bending strength than jumping from 20% to 60% infill—and saves filament & print time.'
+  },
+  silk: {
+    label: 'Silk / Glossy Showcase',
+    icon: '✨',
+    quality: { layerHeight: '0.16 mm', initialLayer: '0.20 mm', seam: 'Back (keeps dual-color transition crisp)', wallGen: 'Classic', wallOrder: 'Outer/Inner (uniform shine)', ironing: 'OFF (ironing dulls silk sheen)' },
+    strength: { walls: '3 Wall Loops (silk bonds weaker)', topBottom: '5 Top / 4 Bottom layers', infillDensity: '15%', infillPattern: 'Gyroid' },
+    speed: { outerWall: '45 – 60 mm/s (CRITICAL for mirror gloss!)', innerWall: '150 mm/s', firstLayer: '40 mm/s', overhangs: 'Slow down for overhangs: ON' },
+    support: { type: 'Tree (Auto) — Support critical regions only', angle: '30° Threshold', topZ: '0.22 mm', interfaceLayers: '2 layers' },
+    adhesion: { brim: '5 mm Outer Brim for tall vases/dragons', brimGap: '0.15 mm' },
+    note: 'Never print Silk PLA at 200 mm/s outer wall speed—fast cooling turns it dull and matte. Slowing Outer Wall to 50 mm/s unlocks liquid-metal shine.'
+  },
+  watertight: {
+    label: 'Planters / Watertight Vessels',
+    icon: '🪴',
+    quality: { layerHeight: '0.16 mm (tighter layer seal)', initialLayer: '0.20 mm', seam: 'Random or Aligned', wallGen: 'Classic', wallOrder: 'Inner/Outer', ironing: 'OFF' },
+    strength: { walls: '4 – 5 Wall Loops', topBottom: '6 Bottom / 5 Top layers', infillDensity: '15 – 20% (or Spiral Vase w/ 0.6/0.8 nozzle)', infillPattern: 'Gyroid' },
+    speed: { outerWall: '100 – 120 mm/s', innerWall: '180 mm/s', firstLayer: '40 mm/s', overhangs: 'Slow down for overhangs: ON' },
+    support: { type: 'OFF (design self-supporting)', angle: 'N/A', topZ: 'N/A', interfaceLayers: 'N/A' },
+    adhesion: { brim: 'No Brim needed (wide flat base)', brimGap: 'N/A' },
+    note: 'Increase Flow Ratio slightly (+0.02, e.g., 0.98 → 1.00) in Filament Settings and use freshly dried PETG for reliable leak-free planters.'
+  },
+  miniature: {
+    label: 'Miniatures (0.2 mm Nozzle)',
+    icon: '🧙',
+    quality: { layerHeight: '0.06 – 0.08 mm', initialLayer: '0.10 mm', seam: 'Back', wallGen: 'Arachne', wallOrder: 'Inner/Outer', ironing: 'OFF' },
+    strength: { walls: '3 Wall Loops', topBottom: '6 Top / 5 Bottom layers', infillDensity: '15%', infillPattern: 'Gyroid' },
+    speed: { outerWall: '60 – 80 mm/s', innerWall: '100 mm/s', firstLayer: '30 mm/s', overhangs: 'Slow down for overhangs: ON' },
+    support: { type: 'Tree (Auto) — Tree Slim (Branch diameter 1.5 mm)', angle: '35° Threshold', topZ: '0.12 mm', interfaceLayers: '2 layers' },
+    adhesion: { brim: '5 mm Outer Brim', brimGap: '0.12 mm' },
+    note: 'Use plain PLA Basic or PLA Matte ONLY with a 0.2 mm nozzle—never Wood, Marble, Sparkle, Glow, or CF.'
+  },
+  flexible: {
+    label: 'Flexible / Protective (TPU)',
+    icon: '🛡️',
+    quality: { layerHeight: '0.20 mm', initialLayer: '0.20 mm', seam: 'Aligned', wallGen: 'Classic', wallOrder: 'Inner/Outer', ironing: 'OFF' },
+    strength: { walls: '2 – 3 Wall Loops (more walls = firmer)', topBottom: '4 Top / 4 Bottom layers', infillDensity: '10 – 25% (controls squishiness)', infillPattern: 'Gyroid (best omnidirectional flex)' },
+    speed: { outerWall: '40 – 60 mm/s (keep volumetric flow ≤ 3.5 mm³/s)', innerWall: '60 mm/s', firstLayer: '30 mm/s', overhangs: 'Slow down for overhangs: ON' },
+    support: { type: 'Avoid if possible (TPU supports are hard to remove)', angle: '35° Threshold', topZ: '0.25 mm', interfaceLayers: '2 layers' },
+    adhesion: { brim: 'No Brim (TPU sticks strongly to PEI)', brimGap: 'N/A' },
+    note: 'Load soft TPU 95A from the External Spool ONLY (never AMS lite). Keep bed temp low (35–45 °C) and dry the spool first.'
+  }
+};
+
+const STUDIO_MATERIALS = {
+  pla: { label: 'PLA / PLA Matte', nozzle: '215–220 °C', bed: '65 °C (Textured PEI)', fan: '100% after layer 1', maxFlow: '21 mm³/s', retraction: '0.8 mm @ 30 mm/s', note: 'Use Bambu PLA Basic/Matte preset; drop max volumetric speed to 16 mm³/s for generic budget PLA.' },
+  silk: { label: 'PLA Silk / Dual-Silk', nozzle: '220–230 °C', bed: '65 °C (Textured PEI)', fan: '100%', maxFlow: '12–15 mm³/s', retraction: '0.8 mm @ 30 mm/s', note: 'Higher nozzle temp (225–230 °C) + slow outer wall (50 mm/s) gives the brightest metallic gloss.' },
+  petg: { label: 'PETG / PETG HF', nozzle: '240–255 °C', bed: '70–80 °C (Textured PEI)', fan: '30–50% (max 70% bridges)', maxFlow: '18–20 mm³/s (HF) / 12 (Generic)', retraction: '1.0 mm @ 30 mm/s', note: 'Always dry PETG at 60–65 °C for 6–8 h first. Turn OFF "Reduce infill retraction" to avoid PETG blobs.' },
+  cf: { label: 'PLA-CF / PETG-CF', nozzle: '225 °C (PLA-CF) / 255 °C (PETG-CF)', bed: '65 °C / 75 °C', fan: '100% (PLA) / 30% (PETG)', maxFlow: '14–16 mm³/s', retraction: '0.8–1.0 mm', note: 'Requires Hardened Steel 0.4 or 0.6 mm hotend. Feed PETG-CF from External Spool only.' },
+  tpu: { label: 'TPU 95A (External)', nozzle: '225–235 °C', bed: '35–45 °C (Textured PEI)', fan: '60–100%', maxFlow: '3.2 – 3.8 mm³/s', retraction: '0.4–0.6 mm (minimal)', note: 'Disable AMS lite and feed from External Spool. Use a thin glue stick coat if TPU grips your PEI plate too tightly.' }
+};
+
+const STUDIO_COLOR_MODES = {
+  single: {
+    label: 'Single Color',
+    multiplier: 'N/A (No Swaps)',
+    primeTower: 'OFF',
+    flushInfill: 'OFF',
+    flushSupport: 'OFF',
+    flushRange: '0 mm³ (only initial purge line)',
+    tip: 'Zero swap waste! You can still add a manual Pause at a specific layer height in Preview to swap colors once for crisp raised text/signs.'
+  },
+  multi: {
+    label: 'Multi-Color (AMS lite)',
+    multiplier: '0.60 – 0.70 (down from 1.00 default!)',
+    primeTower: 'ON (Width: 35 mm • Volume: 35–45 mm³)',
+    flushInfill: 'ON (hides purge inside infill)',
+    flushSupport: 'ON',
+    flushRange: '180–320 mm³ for similar/medium colors',
+    tip: 'Click "Flushing Volumes" above the filament list in Bambu Studio and set Multiplier to 0.65—instantly cuts AMS poop waste by ~35% with clean colors.'
+  },
+  highcontrast: {
+    label: 'Multi-Color (Dark ↔ Light)',
+    multiplier: '0.70 base (override Dark→Light manually!)',
+    primeTower: 'ON (Width: 35 mm • Volume: 45 mm³)',
+    flushInfill: 'OFF if outer walls are white/light (prevents dark bleed!)',
+    flushSupport: 'ON',
+    flushRange: 'Light→Dark: 160–200 mm³ • Dark→Light: 500–650 mm³',
+    tip: 'For Black→White or Red→Yellow transitions, keep flush at 500–650 mm³ so white stays crisp, while cutting White→Black down to 160 mm³ to save huge waste!'
+  }
+};
+
+const FLUSH_MATRIX = [
+  { transition: 'White / Yellow → Black / Dark Blue', recommended: '150 – 200 mm³', defaultVal: '~280 mm³', why: 'Dark pigment dominates instantly; minimal purge needed.' },
+  { transition: 'Medium → Medium (Blue ↔ Green / Red)', recommended: '240 – 320 mm³', defaultVal: '~400 mm³', why: 'Moderate flush prevents muddy mid-tone bands.' },
+  { transition: 'Black / Red → White / Yellow', recommended: '500 – 650 mm³', defaultVal: '~650–800 mm³', why: 'Dark pigments linger in the nozzle—never under-flush here.' },
+  { transition: 'PLA ↔ PETG / Support Interface', recommended: '600 – 800 mm³', defaultVal: '~450 mm³', why: 'CRITICAL: Even 1% PETG mixed into PLA weakens layer bonding.' }
+];
