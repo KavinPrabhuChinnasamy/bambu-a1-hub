@@ -54,7 +54,7 @@ const OFFICIAL_LINKS = [
     icon: '🧵',
     title: 'Official Bambu Filaments',
     desc: 'RFID-enabled PLA, PETG, TPU, and support spools & refills.',
-    url: 'https://store.bambulab.com/collections/filament',
+    url: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     tag: 'Store'
   }
 ];
@@ -100,7 +100,7 @@ const FILAMENTS = [
     temp: '190–220 °C / 55–65 °C',
     drySpec: '50–55 °C • 4–6 h',
     bestFor: 'Toys, desk organizers, figurines, prototypes, board game inserts',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Polylactic Acid (PLA) is a plant-derived thermoplastic with very low shrinkage, meaning it prints flat without an enclosure and holds sharp geometric tolerances. It is rigid and stiff, though brittle under sudden shock or heat above ~55 °C.',
       a1Settings: {
@@ -133,7 +133,7 @@ const FILAMENTS = [
     temp: '190–220 °C / 55–65 °C',
     drySpec: '50–55 °C • 4–6 h',
     bestFor: 'Modern decor, planters, architectural models, sculptures, desk trays',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'PLA Matte adds fine mineral/matting additives to standard PLA to diffuse light across the surface. This dramatically hides layer lines and Z-seams, giving prints a refined, powdery, ceramic-like aesthetic.',
       a1Settings: {
@@ -166,7 +166,7 @@ const FILAMENTS = [
     temp: '210–230 °C / 55–65 °C',
     drySpec: '50–55 °C • 4–6 h',
     bestFor: 'Vases, trophies, cosplay props, ornaments, articulated dragons',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'PLA Silk blends elastomers and sheen additives into PLA for a liquid-metal luster. When extruded slowly and slightly hotter, it reflects light like anodized metal or satin ribbon.',
       a1Settings: {
@@ -199,7 +199,7 @@ const FILAMENTS = [
     temp: '205–220 °C / 55–65 °C',
     drySpec: '50–55 °C • 4–6 h',
     bestFor: 'LED diffusers, lamp shades, night lights, decorative panels',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Unpigmented or lightly dyed PLA that transmits light. Because FDM prints contain microscopic air gaps between layers, it naturally looks like frosted glass unless tuned specifically for clarity.',
       a1Settings: {
@@ -232,7 +232,7 @@ const FILAMENTS = [
     temp: '200–220 °C / 55–65 °C',
     drySpec: '50–55 °C • 4–6 h',
     bestFor: 'Statues, busts, home decor, picture frames, tabletop terrain',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Decorative PLA blended with fine wood powder, dark stone-like flecks, metallic powder, or glitter flakes. The visual texture masks FDM layer lines better than almost any other material.',
       a1Settings: {
@@ -265,7 +265,7 @@ const FILAMENTS = [
     temp: '205–220 °C / 55–65 °C',
     drySpec: '50–55 °C • 4–6 h',
     bestFor: 'Signs, keychains, Halloween decor, night toys, light-switch plates',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'PLA infused with phosphorescent mineral crystals that absorb UV or bright indoor light and glow in the dark. Those mineral crystals act like liquid sandpaper inside your nozzle and filament path.',
       a1Settings: {
@@ -298,7 +298,7 @@ const FILAMENTS = [
     temp: '215–240 °C / 55–65 °C',
     drySpec: '55 °C • 6 h',
     bestFor: 'RC/drone parts, rigid jigs, camera mounts, sleek desk stands',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Chopped carbon fibers suspended in PLA boost stiffness (modulus) and dimensional stability while giving prints an incredible matte, injection-molded appearance with almost invisible layer lines.',
       a1Settings: {
@@ -331,7 +331,7 @@ const FILAMENTS = [
     temp: '235–255 °C / 70–80 °C',
     drySpec: '60–65 °C • 6–8 h (Essential!)',
     bestFor: 'Brackets, hooks, cable clips, planters, outdoor shade parts, phone stands',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Polyethylene Terephthalate Glycol (PETG) is the same plastic family as water bottles. It bridges the gap between easy PLA and tough engineering plastics — resisting water, mild chemicals, and temperatures up to ~75 °C while flexing slightly before breaking.',
       a1Settings: {
@@ -364,7 +364,7 @@ const FILAMENTS = [
     temp: '240–260 °C / 70–80 °C',
     drySpec: '60–65 °C • 6–8 h',
     bestFor: 'Light pipes, tinted organizers, splash guards, durable diffusers',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Unfilled PETG is naturally clearer than PLA and holds up better near warm LEDs or water. With tuned slow speeds and 100% aligned infill, it can achieve surprisingly glass-like optical clarity.',
       a1Settings: {
@@ -397,7 +397,7 @@ const FILAMENTS = [
     temp: '235–255 °C / 70–80 °C',
     drySpec: '60–65 °C • 6–8 h',
     bestFor: 'Clean electronics enclosures, desk gear, household hardware',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Combines PETG’s functional durability and 75 °C heat resistance with a muted, low-glare surface finish that makes mechanical parts and enclosures look professional.',
       a1Settings: {
@@ -430,7 +430,7 @@ const FILAMENTS = [
     temp: '245–270 °C / 70–80 °C',
     drySpec: '65 °C • 8 h',
     bestFor: 'Structural brackets, tool holders, drone frames, workshop jigs',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'PETG reinforced with chopped carbon fiber dramatically increases stiffness, reduces stringing compared to plain PETG, and raises heat deflection to ~80 °C — making it the top engineering material for the open-frame A1.',
       a1Settings: {
@@ -463,7 +463,7 @@ const FILAMENTS = [
     temp: '220–240 °C / 35–50 °C',
     drySpec: '55–60 °C • 6–8 h',
     bestFor: 'Phone cases, RC tires, gaskets, anti-vibration feet, bumpers',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Thermoplastic Polyurethane (TPU) is a flexible, virtually indestructible elastomer. Shore hardness 95A feels like a firm skateboard wheel or phone bumper; 85A is softer and squishier. The A1’s direct-drive extruder handles TPU 95A very well.',
       a1Settings: {
@@ -496,7 +496,7 @@ const FILAMENTS = [
     temp: '225–240 °C / 35–50 °C',
     drySpec: '60–65 °C • 8 h',
     bestFor: 'Multi-color protective gear, grips, tool sleeves, living hinges',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Bambu Lab’s specially formulated high-Shore-hardness TPU (68D) is stiff enough for the AMS lite gears to push and retract without buckling, enabling multi-color flexible prints on the A1.',
       a1Settings: {
@@ -529,7 +529,7 @@ const FILAMENTS = [
     temp: '195–215 °C / 45–60 °C',
     drySpec: '50–55 °C • 8–12 h',
     bestFor: 'Intricate overhangs, hollow internal channels, sculptures',
-    storeUrl: 'https://store.bambulab.com/collections/filament',
+    storeUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     details: {
       explanation: 'Dedicated support filaments let you set the Support Top Z-Distance to 0 mm so undersides look as smooth as top layers. Use "Support for PLA" (snaps off cleanly) or PVA (dissolves in warm water). Pro trick: PETG also works as a zero-gap breakaway interface for PLA (and vice versa) because they don’t bond!',
       a1Settings: {
@@ -811,7 +811,7 @@ const ACCESSORIES = [
       'Apply Lubricating GREASE ONLY to the vertical Z-axis threaded lead screws every ~3 months.'
     ],
     tip: 'When the starter packets run out, Bambu official lubricant or Super Lube 51004 (oil) + 21030 (grease) are the gold standard.',
-    officialUrl: 'https://store.bambulab.com/collections/accessories-for-a1-series',
+    officialUrl: 'https://store.bambulab.com/collections/spare-parts-for-a1-series',
     officialLabel: 'Official Maintenance Kits ↗'
   },
   {
@@ -827,7 +827,7 @@ const ACCESSORIES = [
       'Replace torn silicone socks immediately—printing without a sock causes temperature swings and cooling fan errors.'
     ],
     tip: 'Order a small bundle of these with your next filament order so you save on shipping and never get stuck mid-project.',
-    officialUrl: 'https://store.bambulab.com/collections/accessories-for-a1-series',
+    officialUrl: 'https://store.bambulab.com/collections/spare-parts-for-a1-series',
     officialLabel: 'Official A1 Spare Parts ↗'
   },
   {
@@ -901,7 +901,7 @@ const ACCESSORIES = [
       'Recharge color-changing silica beads in your filament dryer when they turn green/pink.'
     ],
     tip: 'Pair with Reusable Bambu Spools so you can buy cheaper Bambu Refills (lock the two spool halves BEFORE cutting the refill straps!).',
-    officialUrl: 'https://store.bambulab.com/collections/filament',
+    officialUrl: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament',
     officialLabel: 'Bambu Reusable Spools ↗'
   },
   {
