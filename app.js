@@ -12,6 +12,7 @@ let state = {
   compat: 'all',
   family: 'all',
   view: 'cards',
+  compareIds: ['pla-basic', 'petg-basic', 'tpu-95a'],
   accTier: 'all',
   search: ''
 };
@@ -310,6 +311,182 @@ function getFilteredFilaments() {
   });
 }
 
+function toggleCompareFilament(id) {
+  const idx = state.compareIds.indexOf(id);
+  if (idx >= 0) {
+    state.compareIds.splice(idx, 1);
+  } else {
+    if (state.compareIds.length >= 4) {
+      state.compareIds.shift();
+    }
+    state.compareIds.push(id);
+  }
+  safeStorageSet('a1_compare_ids', state.compareIds);
+  renderFilaments();
+}
+
+function setFilamentView(viewName) {
+  state.view = viewName;
+  document.getElementById('viewCardsBtn').classList.toggle('active', viewName === 'cards');
+  document.getElementById('viewTableBtn').classList.toggle('active', viewName === 'table');
+  document.getElementById('viewCompareBtn').classList.toggle('active', viewName === 'compare');
+  renderFilaments();
+}
+
+function renderCompareTray() {
+  const badge = document.getElementById('compareCountBadge');
+  if (badge) badge.textContent = `(${state.compareIds.length})`;
+
+  const tray = document.getElementById('compareTray');
+  const chips = document.getElementById('compareTrayChips');
+  if (!tray || !chips) return;
+
+  if (state.view === 'compare' || state.compareIds.length === 0) {
+    tray.classList.add('hidden');
+    return;
+  }
+
+  tray.classList.remove('hidden');
+  chips.innerHTML = state.compareIds.map(id => {
+    const f = FILAMENTS.find(item => item.id === id);
+    if (!f) return '';
+    return `
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/[0.06] dark:bg-white/[0.1] text-xs font-medium">
+        <span class="w-2 h-2 rounded-full" style="background:${f.swatches[0]}"></span>
+        ${f.name}
+        <button type="button" data-remove-compare="${f.id}" class="text-[#86868b] hover:text-current ml-0.5" aria-label="Remove ${f.name}">✕</button>
+      </span>
+    `;
+  }).join('');
+
+  chips.querySelectorAll('[data-remove-compare]').forEach(btn => {
+    btn.addEventListener('click', () => toggleCompareFilament(btn.dataset.removeCompare));
+  });
+}
+
+function renderCompareMatrix() {
+  const wrap = document.getElementById('compareMatrixWrap');
+  if (!wrap) return;
+
+  const selected = state.compareIds.map(id => FILAMENTS.find(f => f.id === id)).filter(Boolean);
+  const canAdd = selected.length < 4;
+
+  if (selected.length === 0) {
+    wrap.innerHTML = `
+      <div class="p-10 text-center space-y-3">
+        <p class="text-sm font-medium text-[#6e6e73] dark:text-[#a1a1a6]">No filaments selected for comparison yet.</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" data-compare-preset="pla-basic,petg-basic,tpu-95a" class="btn-primary text-xs">Load PLA vs PETG vs TPU</button>
+          <button type="button" id="emptyBackToCards" class="btn-secondary text-xs">Browse Cards</button>
+        </div>
+      </div>
+    `;
+    const backBtn = document.getElementById('emptyBackToCards');
+    if (backBtn) backBtn.addEventListener('click', () => setFilamentView('cards'));
+    wrap.querySelectorAll('[data-compare-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.compareIds = btn.dataset.comparePreset.split(',');
+        safeStorageSet('a1_compare_ids', state.compareIds);
+        renderFilaments();
+      });
+    });
+    return;
+  }
+
+  const rows = [
+    { label: 'A1 Compatibility', render: f => getCompatPill(f.compat, f.compatLabel) },
+    { label: 'Strength', render: f => `<div class="space-y-1"><div class="font-semibold">${f.strength} / 5</div>${renderBar(f.strength, 'bg-[#30d158]')}</div>` },
+    { label: 'Flexibility', render: f => `<div class="space-y-1"><div class="font-semibold">${f.flex} / 5</div>${renderBar(f.flex, 'bg-sky-500')}</div>` },
+    { label: 'Print Ease', render: f => `<div class="space-y-1"><div class="font-semibold">${f.ease} / 5</div>${renderBar(f.ease, 'bg-amber-500')}</div>` },
+    { label: 'Heat Resistance', render: f => `<span class="font-mono font-semibold">${f.heat}</span>` },
+    { label: 'Nozzle Required', render: f => f.nozzle },
+    { label: 'Feed Path', render: f => `<span class="font-medium">${f.feedPath}</span>` },
+    { label: 'Nozzle Temp (A1)', render: f => `<span class="font-mono">${f.details.a1Settings.nozzleTemp}</span>` },
+    { label: 'Heatbed Temp (A1)', render: f => `<span class="font-mono">${f.details.a1Settings.bedTemp}</span>` },
+    { label: 'Part Cooling Fan', render: f => f.details.a1Settings.cooling },
+    { label: 'Max Volumetric Flow', render: f => `<span class="font-mono">${f.details.a1Settings.maxFlow}</span>` },
+    { label: 'Build Plate & Glue', render: f => f.details.a1Settings.plate },
+    { label: 'Drying Before Print', render: f => `<span class="font-mono">${f.drySpec}</span>` },
+    { label: 'Surface Finish', render: f => `<div class="space-y-1.5"><div class="flex gap-1">${f.swatches.map(c => `<span class="w-3 h-3 rounded-full border border-black/15 dark:border-white/15" style="background:${c}"></span>`).join('')}</div><div class="text-[#6e6e73] dark:text-[#a1a1a6]">${f.finishText}</div></div>` },
+    { label: 'Best Used For', render: f => f.bestFor },
+    { label: 'Key Watch-Out', render: f => `<span class="text-[#6e6e73] dark:text-[#a1a1a6]">${f.details.watchOut}</span>` }
+  ];
+
+  const colOptions = currentId => FILAMENTS.map(item =>
+    `<option value="${item.id}" ${item.id === currentId ? 'selected' : ''}>${item.name} (${item.family})</option>`
+  ).join('');
+
+  wrap.innerHTML = `
+    <table class="w-full text-left text-xs border-collapse min-w-[680px]">
+      <thead>
+        <tr class="border-b border-black/[0.08] dark:border-white/[0.1]">
+          <th class="p-4 w-44 align-bottom text-[10px] font-semibold uppercase tracking-wider text-[#86868b]">
+            Specification
+            ${canAdd ? `<button type="button" id="addCompareColBtn" class="mt-2 block text-[11px] font-semibold text-[#00a843] dark:text-[#30d158] hover:underline">+ Add Filament</button>` : ''}
+          </th>
+          ${selected.map((f, colIdx) => `
+            <th class="p-4 align-top min-w-[200px]">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-[#86868b]">Option ${colIdx + 1}</span>
+                ${selected.length > 1 ? `<button type="button" data-remove-col="${colIdx}" class="text-[11px] text-[#86868b] hover:text-rose-500 transition" title="Remove column">✕</button>` : ''}
+              </div>
+              <select data-swap-col="${colIdx}" aria-label="Choose filament for column ${colIdx + 1}" class="w-full px-2.5 py-2 rounded-xl bg-black/[0.05] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.12] text-xs font-semibold focus:outline-none focus:border-[#30d158]">
+                ${colOptions(f.id)}
+              </select>
+              <div class="flex items-center gap-2 mt-2.5">
+                <button type="button" data-open-filament="${f.id}" class="text-[11px] font-semibold text-[#00a843] dark:text-[#30d158] hover:underline">Full Guide</button>
+                <span class="text-[#86868b]">•</span>
+                <a href="${f.storeUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#86868b] hover:text-current transition">Store ↗</a>
+              </div>
+            </th>
+          `).join('')}
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
+        ${rows.map(r => `
+          <tr class="hover:bg-black/[0.015] dark:hover:bg-white/[0.02]">
+            <td class="p-4 font-semibold text-[#6e6e73] dark:text-[#a1a1a6] align-top">${r.label}</td>
+            ${selected.map(f => `<td class="p-4 align-top leading-relaxed">${r.render(f)}</td>`).join('')}
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+
+  wrap.querySelectorAll('[data-swap-col]').forEach(sel => {
+    sel.addEventListener('change', () => {
+      const colIdx = Number(sel.dataset.swapCol);
+      state.compareIds[colIdx] = sel.value;
+      safeStorageSet('a1_compare_ids', state.compareIds);
+      renderFilaments();
+    });
+  });
+
+  wrap.querySelectorAll('[data-remove-col]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.compareIds.splice(Number(btn.dataset.removeCol), 1);
+      safeStorageSet('a1_compare_ids', state.compareIds);
+      renderFilaments();
+    });
+  });
+
+  const addColBtn = document.getElementById('addCompareColBtn');
+  if (addColBtn) {
+    addColBtn.addEventListener('click', () => {
+      const next = FILAMENTS.find(f => !state.compareIds.includes(f.id));
+      if (next) {
+        state.compareIds.push(next.id);
+        safeStorageSet('a1_compare_ids', state.compareIds);
+        renderFilaments();
+      }
+    });
+  }
+
+  wrap.querySelectorAll('[data-open-filament]').forEach(btn => {
+    btn.addEventListener('click', () => openFilamentModal(btn.dataset.openFilament));
+  });
+}
+
 function renderFilaments() {
   const filtered = getFilteredFilaments();
   document.getElementById('resultCount').textContent = `${filtered.length} of ${FILAMENTS.length}`;
@@ -317,7 +494,21 @@ function renderFilaments() {
   const cardsEl = document.getElementById('filamentCardsContainer');
   const tableWrap = document.getElementById('filamentTableContainer');
   const tableBody = document.getElementById('filamentTableBody');
+  const compareWrap = document.getElementById('filamentCompareContainer');
   const emptyEl = document.getElementById('libraryEmpty');
+
+  renderCompareTray();
+
+  if (state.view === 'compare') {
+    cardsEl.classList.add('hidden');
+    tableWrap.classList.add('hidden');
+    emptyEl.classList.add('hidden');
+    compareWrap.classList.remove('hidden');
+    renderCompareMatrix();
+    return;
+  }
+
+  compareWrap.classList.add('hidden');
 
   if (filtered.length === 0) {
     cardsEl.classList.add('hidden');
@@ -330,8 +521,10 @@ function renderFilaments() {
   cardsEl.classList.toggle('hidden', state.view !== 'cards');
   tableWrap.classList.toggle('hidden', state.view !== 'table');
 
-  cardsEl.innerHTML = filtered.map(f => `
-    <article class="apple-card apple-card-hover p-5 flex flex-col">
+  cardsEl.innerHTML = filtered.map(f => {
+    const isSelected = state.compareIds.includes(f.id);
+    return `
+    <article class="apple-card apple-card-hover p-5 flex flex-col ${isSelected ? 'ring-1 ring-[#00a843] dark:ring-[#30d158]' : ''}">
       <div class="flex items-start justify-between gap-2 mb-2">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868b]">${f.family}</span>
@@ -374,14 +567,24 @@ function renderFilaments() {
 
       <div class="pt-3 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center gap-2">
         <button type="button" data-open-filament="${f.id}" class="btn-secondary flex-1 text-xs font-semibold py-2">Full Guide</button>
-        <a href="${f.storeUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs py-2 px-3.5" title="Bambu Lab Store">Store ↗</a>
+        <button type="button" data-toggle-compare="${f.id}" class="${isSelected ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3">${isSelected ? '✓ Added' : '+ Compare'}</button>
+        <a href="${f.storeUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs py-2 px-3" title="Bambu Lab Store">↗</a>
       </div>
     </article>
-  `).join('');
+  `;
+  }).join('');
 
-  tableBody.innerHTML = filtered.map(f => `
+  tableBody.innerHTML = filtered.map(f => {
+    const isSelected = state.compareIds.includes(f.id);
+    return `
     <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition">
-      <td class="px-4 py-3 font-semibold">${f.name}<div class="text-[10px] font-normal text-[#86868b]">${f.family}</div></td>
+      <td class="px-4 py-3 whitespace-nowrap">
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" data-toggle-compare="${f.id}" ${isSelected ? 'checked' : ''} class="w-3.5 h-3.5 accent-[#30d158] rounded" />
+          <span class="text-[11px] text-[#86868b]">${isSelected ? 'Added' : 'Add'}</span>
+        </label>
+      </td>
+      <td class="px-3 py-3 font-semibold">${f.name}<div class="text-[10px] font-normal text-[#86868b]">${f.family}</div></td>
       <td class="px-2.5 py-3 whitespace-nowrap">${getCompatPill(f.compat, f.compat === 'ideal' ? 'Ideal' : f.compat === 'hardened' ? 'Hardened' : 'Enclosed')}</td>
       <td class="px-2.5 py-3 font-mono text-[11px] whitespace-nowrap">${f.strength} / ${f.flex} / ${f.ease}</td>
       <td class="px-2.5 py-3 whitespace-nowrap">${f.heat}</td>
@@ -393,10 +596,15 @@ function renderFilaments() {
         <button type="button" data-open-filament="${f.id}" class="text-xs font-semibold text-[#00a843] dark:text-[#30d158] hover:underline">Guide</button>
       </td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 
   document.querySelectorAll('[data-open-filament]').forEach(btn => {
     btn.addEventListener('click', () => openFilamentModal(btn.dataset.openFilament));
+  });
+  document.querySelectorAll('[data-toggle-compare]').forEach(el => {
+    const evt = el.tagName === 'INPUT' ? 'change' : 'click';
+    el.addEventListener(evt, () => toggleCompareFilament(el.dataset.toggleCompare));
   });
 }
 
@@ -909,6 +1117,9 @@ function runGlobalSearch() {
 // ================= INIT =================
 function init() {
   initTheme();
+  const savedCompare = safeStorageGet('a1_compare_ids', null);
+  if (Array.isArray(savedCompare)) state.compareIds = savedCompare.slice(0, 4);
+
   renderOverview();
   renderFilaments();
   renderFinishes();
@@ -967,19 +1178,21 @@ function init() {
     });
   });
 
-  const viewCardsBtn = document.getElementById('viewCardsBtn');
-  const viewTableBtn = document.getElementById('viewTableBtn');
-  viewCardsBtn.addEventListener('click', () => {
-    state.view = 'cards';
-    viewCardsBtn.classList.add('active');
-    viewTableBtn.classList.remove('active');
+  document.getElementById('viewCardsBtn').addEventListener('click', () => setFilamentView('cards'));
+  document.getElementById('viewTableBtn').addEventListener('click', () => setFilamentView('table'));
+  document.getElementById('viewCompareBtn').addEventListener('click', () => setFilamentView('compare'));
+  document.getElementById('openCompareViewBtn').addEventListener('click', () => setFilamentView('compare'));
+  document.getElementById('clearCompareTrayBtn').addEventListener('click', () => {
+    state.compareIds = [];
+    safeStorageSet('a1_compare_ids', []);
     renderFilaments();
   });
-  viewTableBtn.addEventListener('click', () => {
-    state.view = 'table';
-    viewTableBtn.classList.add('active');
-    viewCardsBtn.classList.remove('active');
-    renderFilaments();
+  document.querySelectorAll('[data-compare-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.compareIds = btn.dataset.comparePreset.split(',');
+      safeStorageSet('a1_compare_ids', state.compareIds);
+      setFilamentView('compare');
+    });
   });
 
   const searchInput = document.getElementById('globalSearch');

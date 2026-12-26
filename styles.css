@@ -113,6 +113,11 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+select option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
 /* Smooth Tab Fade */
 .tab-panel {
   animation: appleFade 0.22s cubic-bezier(0.25, 0.1, 0.25, 1);
