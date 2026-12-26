@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bambu Lab A1 — Complete Owner's Reference Hub</title>
+  <meta name="description" content="All-in-one interactive reference hub exclusively for the Bambu Lab A1 3D printer: manuals, firmware updates, filaments (quick ref & deep dive), troubleshooting, maintenance schedules, accessories, and printable upgrades." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300AE42'/%3E%3Cpath d='M16 6v20M8 11l8-5 8 5M8 21l8 5 8-5M8 16h16' stroke='%2306120c' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bambu: {
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#00AE42',
+              600: '#059669',
+              700: '#047857',
+              900: '#064e3b',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-[#090d12] dark:text-slate-100 selection:bg-bambu-500/30 selection:text-emerald-900 dark:selection:text-emerald-200 transition-colors duration-200">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800/80 bg-white/90 dark:bg-[#090d12]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand -->
+        <a href="#overview" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-bambu-600 flex items-center justify-center shadow-md shadow-emerald-600/20 shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18" />
+              <path d="M5 8l7-5 7 5" />
+              <path d="M5 16l7 5 7-5" />
+              <path d="M5 12h14" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex flex-wrap items-center gap-1.5">
+              Bambu Lab A1
+              <span class="text-bambu-600 dark:text-emerald-400 font-bold">Owner's Hub</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-bambu-500/15 text-bambu-700 dark:text-emerald-300 border border-bambu-500/30">A1 Exclusive</span>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">256³ mm Open Frame • AMS lite • Quick-Swap Nozzle • 300 °C / 100 °C</p>
+          </div>
+        </a>
+
+        <!-- Search + Theme Toggle -->
+        <div class="flex items-center gap-2 w-full md:w-auto">
+          <div class="relative flex-1 md:w-80">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="globalSearch"
+              type="text"
+              aria-label="Search everything in the Bambu Lab A1 Hub"
+              placeholder="Search filaments, fixes, parts... ( / )"
+              class="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-bambu-500/60 focus:border-bambu-500 transition"
+            />
+            <button
+              id="clearSearch"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs p-1"
+              title="Clear search"
+              aria-label="Clear search"
+            >✕</button>
+          </div>
+
+          <button
+            id="themeToggle"
+            type="button"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 hover:text-bambu-600 dark:hover:text-emerald-400 transition shrink-0"
+            title="Toggle Light / Dark Theme"
+            aria-label="Toggle Light or Dark Theme"
+          >
+            <span id="themeIconDark" class="hidden dark:inline">☀️</span>
+            <span id="themeIconLight" class="inline dark:hidden">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Search Active Banner -->
+      <div id="searchStatusBanner" class="hidden mt-2.5 px-3 py-1.5 rounded-lg bg-bambu-500/10 border border-bambu-500/30 text-xs flex flex-wrap items-center justify-between gap-2">
+        <span id="searchStatusText" class="text-bambu-800 dark:text-emerald-300 font-medium"></span>
+        <div id="searchQuickJump" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Main Sections">
+        <button data-tab="overview" class="nav-tab">
+          <span>🏠</span> Start & Manuals
+        </button>
+        <button data-tab="filaments" class="nav-tab">
+          <span>🧵</span> Filaments
+          <span class="tab-badge hidden" data-badge="filaments"></span>
+        </button>
+        <button data-tab="products" class="nav-tab">
+          <span>📦</span> What to Print
+          <span class="tab-badge hidden" data-badge="products"></span>
+        </button>
+        <button data-tab="cheatsheet" class="nav-tab">
+          <span>⚡</span> Cheat Sheet
+        </button>
+        <button data-tab="maintenance" class="nav-tab">
+          <span>🛠️</span> Maintenance
+          <span class="tab-badge hidden" data-badge="maintenance"></span>
+        </button>
+        <button data-tab="troubleshooting" class="nav-tab">
+          <span>🩺</span> Fixes & Tips
+          <span class="tab-badge hidden" data-badge="troubleshooting"></span>
+        </button>
+        <button data-tab="accessories" class="nav-tab">
+          <span>🧰</span> Accessories & Add-ons
+          <span class="tab-badge hidden" data-badge="accessories"></span>
+        </button>
+        <button data-tab="finder" class="nav-tab">
+          <span>🧭</span> Project Finder
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ================= TAB 1: OVERVIEW, MANUALS & UPDATES ================= -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-emerald-50/40 to-white dark:from-slate-900 dark:via-slate-900 dark:to-emerald-950/35 p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-bambu-500/15 text-bambu-700 dark:text-emerald-300 border border-bambu-500/30 mb-3">
+              Complete Bambu Lab A1 Command Center
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Everything for your Bambu Lab A1 in one place</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              Built exclusively for the <strong>Bambu Lab A1</strong> (open-frame bed-slinger with AMS lite). Jump straight to official manuals, firmware updates, filament settings & deep dives, step-by-step maintenance, troubleshooting fixes, and essential accessories.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <a href="https://wiki.bambulab.com/en/a1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bambu-500 hover:bg-bambu-600 text-slate-950 font-bold text-xs transition shadow-sm">
+                📖 Official A1 Wiki ↗
+              </a>
+              <a href="https://wiki.bambulab.com/en/a1/manual/a1-firmware-release-history" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition">
+                🔄 Firmware Updates ↗
+              </a>
+              <a href="https://store.bambulab.com/collections/accessories-for-a1-series" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-xs border border-slate-300 dark:border-slate-700 transition">
+                🛒 Official A1 Store ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Stat Tiles -->
+          <div class="grid grid-cols-3 gap-2.5 shrink-0 text-center">
+            <div class="rounded-xl bg-white/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 px-3.5 py-3">
+              <div class="text-xl font-extrabold text-bambu-600 dark:text-emerald-400" id="statIdeal">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">Ideal OOTB<br/>Filaments</div>
+            </div>
+            <div class="rounded-xl bg-white/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 px-3.5 py-3">
+              <div class="text-xl font-extrabold text-amber-500 dark:text-amber-400" id="statHardened">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">Hardened<br/>Nozzle</div>
+            </div>
+            <div class="rounded-xl bg-white/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 px-3.5 py-3">
+              <div class="text-xl font-extrabold text-rose-500 dark:text-rose-400" id="statNotRec">0</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">Needs<br/>Enclosure</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Manuals, Software & Store Directory -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Official Manuals, Software & Reference Links</h3>
+          <span class="text-xs text-slate-500">Opens official Bambu Lab pages in a new tab</span>
+        </div>
+        <div id="officialLinksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- A1 Hardware Specs + Firmware & Update Workflow -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Hardware Specs -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Bambu Lab A1 Key Specifications</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Quick hardware reference for slicing, nozzle swaps, and workspace planning.</p>
+          <div id="specsGrid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
+        </div>
+
+        <!-- Firmware & Software Updates Guide -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Firmware & Software Updates</h3>
+            <a href="https://wiki.bambulab.com/en/a1/manual/a1-firmware-release-history" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-bambu-600 dark:text-emerald-400 hover:underline">Release Notes ↗</a>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Best practices for keeping your A1, AMS lite, and Bambu Studio safely up to date.</p>
+          <div class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 flex-1">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-0.5">1. How to Update Firmware</div>
+              <p>Connect your A1 to Wi-Fi and update via <strong>Settings → Firmware</strong> on the touchscreen, or from the <strong>Bambu Handy</strong> app. You can also update offline using a microSD card.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-0.5">2. After Any Major Firmware Update</div>
+              <p>Power-cycle the printer (switch off for 10 seconds, then back on) and run a full <strong>Auto Calibration</strong> (Vibration Compensation, Bed Leveling, and Motor Noise Cancellation).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-0.5">3. Keep Bambu Studio & Firmware in Sync</div>
+              <p>Always update <strong>Bambu Studio</strong> alongside major printer firmware releases so new filament profiles, flush-volume improvements, and AMS lite fixes work seamlessly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive First-Time Setup / New Owner Checklist -->
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">New A1 Setup & First-Print Checklist</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Make sure these essentials are done right out of the box (saved automatically in your browser).</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="setupProgressText" class="text-xs font-bold text-bambu-600 dark:text-emerald-400">0 / 6 done</span>
+            <button id="resetSetupBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs text-slate-600 dark:text-slate-300 transition">Reset</button>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden mb-4">
+          <div id="setupBar" class="h-full bg-gradient-to-r from-bambu-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div id="setupChecklistItems" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: FILAMENT LIBRARY (QUICK REF + DEEP DIVE) ================= -->
+    <section id="tab-filaments" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Filament Library — Quick Reference & Deep Dive</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Scan specs at a glance or click <strong>"Full Guide & Settings"</strong> on any filament for detailed explanations, A1 slicer parameters, and troubleshooting.</p>
+        </div>
+        <a href="https://store.bambulab.com/collections/filament" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bambu-500/15 hover:bg-bambu-500/25 text-bambu-700 dark:text-emerald-300 border border-bambu-500/35 text-xs font-bold transition shrink-0">
+          🛒 Shop Official Bambu Filaments ↗
+        </a>
+      </div>
+
+      <!-- Filter Bar & View Toggle -->
+      <div class="bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">A1 Status:</span>
+            <button data-compat="all" class="compat-pill active">All</button>
+            <button data-compat="ideal" class="compat-pill">Ideal (Out of the Box)</button>
+            <button data-compat="hardened" class="compat-pill">Needs Hardened Nozzle</button>
+            <button data-compat="not-recommended" class="compat-pill">Not Recommended</button>
+          </div>
+
+          <div class="inline-flex items-center bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-1 self-start lg:self-auto">
+            <button id="viewCardsBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition">Cards</button>
+            <button id="viewTableBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">Quick Ref Table</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200 dark:border-slate-800/80">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Family:</span>
+          <button data-family="all" class="family-pill active">All Families</button>
+          <button data-family="PLA" class="family-pill">PLA</button>
+          <button data-family="PETG" class="family-pill">PETG</button>
+          <button data-family="TPU" class="family-pill">TPU</button>
+          <button data-family="Support/PVA" class="family-pill">Support / PVA</button>
+          <button data-family="Engineering" class="family-pill">Engineering</button>
+          <span id="resultCount" class="ml-auto text-xs text-slate-500"></span>
+        </div>
+      </div>
+
+      <!-- Cards View -->
+      <div id="filamentCardsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+      <!-- Quick Reference Comparison Table -->
+      <div id="filamentTableContainer" class="hidden overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[980px]">
+          <thead class="bg-slate-100 dark:bg-slate-950/90 text-slate-500 dark:text-slate-400 uppercase text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-800">
+            <tr>
+              <th class="px-4 py-3.5 font-semibold">Filament</th>
+              <th class="px-3 py-3.5 font-semibold">A1 Status</th>
+              <th class="px-3 py-3.5 font-semibold">Str / Flex / Ease</th>
+              <th class="px-3 py-3.5 font-semibold">Heat</th>
+              <th class="px-3 py-3.5 font-semibold">Nozzle</th>
+              <th class="px-3 py-3.5 font-semibold">Feed Path</th>
+              <th class="px-3 py-3.5 font-semibold">Nozzle / Bed</th>
+              <th class="px-3 py-3.5 font-semibold">Dry Spec</th>
+              <th class="px-3 py-3.5 font-semibold text-right">Details</th>
+            </tr>
+          </thead>
+          <tbody id="filamentTableBody" class="divide-y divide-slate-200 dark:divide-slate-800/70"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="libraryEmpty" class="hidden text-center py-12 bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl">
+        <p class="text-slate-600 dark:text-slate-300 font-semibold">No filaments match your current filters.</p>
+        <button id="resetFiltersBtn" class="mt-3 px-4 py-2 rounded-xl bg-bambu-500 text-slate-950 text-xs font-bold hover:bg-emerald-400 transition">Reset All Filters</button>
+      </div>
+
+      <!-- Visual Finishes Guide (integrated cleanly below library) -->
+      <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Visual Finishes & Surface Effects Guide</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">How different filament finishes react to light and how to tune A1 wall speed & layer height for the cleanest look.</p>
+        </div>
+        <div id="finishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: WHAT CAN I PRINT? ================= -->
+    <section id="tab-products" class="tab-panel hidden space-y-5">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white">What Can I Print? (Usage Explorer)</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pick a real-world category to see the best filament, wall/infill recommendation, nozzle size, and A1-specific pro-tip.</p>
+      </div>
+      <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ================= TAB 4: A1 QUICK REFERENCE & CHEAT SHEET ================= -->
+    <section id="tab-cheatsheet" class="tab-panel hidden space-y-6">
+      <!-- Nozzle Size Guide -->
+      <div class="bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Quick-Swap Nozzle Size Guide</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Your A1 ships with a 0.4 mm stainless steel hotend. Swapping takes ~30 seconds with the magnetic clip—no tools needed.</p>
+          </div>
+          <a href="https://store.bambulab.com/collections/accessories-for-a1-series" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-bambu-600 dark:text-emerald-400 hover:underline shrink-0">Shop A1 Hotends ↗</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-lg font-extrabold text-bambu-600 dark:text-emerald-400 font-mono">0.2 mm</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ultra Detail</span>
+            </div>
+            <p class="text-xs text-slate-800 dark:text-slate-200 font-semibold mb-1">Miniatures, Logos & Lithophanes</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Resin-like fine detail (0.06–0.10 mm layers). Much slower. <strong>Never</strong> use with CF, Wood, Marble, Sparkle, or Glow (instant clog).</p>
+          </div>
+          <div class="rounded-xl bg-emerald-50/50 dark:bg-slate-950/70 border border-bambu-500/45 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-lg font-extrabold text-bambu-600 dark:text-emerald-400 font-mono">0.4 mm</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-bambu-500/20 text-bambu-700 dark:text-emerald-300 font-semibold">Stock Default</span>
+            </div>
+            <p class="text-xs text-slate-800 dark:text-slate-200 font-semibold mb-1">Daily Driver All-Rounder</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Best balance of speed, detail, and strength (0.08–0.28 mm layers). Upgrade to the <strong>Hardened Steel 0.4 mm</strong> for CF/Glow.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-lg font-extrabold text-amber-500 dark:text-amber-400 font-mono">0.6 mm</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Fast & Tough</span>
+            </div>
+            <p class="text-xs text-slate-800 dark:text-slate-200 font-semibold mb-1">Abrasives & Structural Parts</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Hardened steel by default. Prints faster with thicker, stronger walls and practically eliminates clogs with CF, Wood, Marble, and Glow.</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-lg font-extrabold text-sky-500 dark:text-sky-400 font-mono">0.8 mm</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Heavy Draft</span>
+            </div>
+            <p class="text-xs text-slate-800 dark:text-slate-200 font-semibold mb-1">Large Bins, Planters & Vases</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Hardened steel. Very fast with chunky, sturdy single-wall vase prints and massive storage bins where speed beats tiny detail.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- AMS lite vs External Spool & Build Plates / Drying -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">AMS lite vs. External Spool</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Avoid feeder wear, buckling, and jams by choosing the right feed path.</p>
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+              <div class="font-bold text-bambu-700 dark:text-emerald-300 mb-1">✓ Safe for AMS lite (Multi-Color & Auto-Refill)</div>
+              <p class="text-slate-700 dark:text-slate-300">PLA (Basic, Matte, Silk, Translucent, Wood, Marble, Sparkle), PLA-CF, PETG (Basic, HF, Matte, Translucent), PVA (keep dry), Support for PLA/PETG, and Bambu TPU for AMS (68D/55D+).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25">
+              <div class="font-bold text-amber-700 dark:text-amber-300 mb-1">⚠ External Spool Only</div>
+              <p class="text-slate-700 dark:text-slate-300"><strong>Soft TPU 95A / 85A</strong> (buckles inside AMS lite gears), <strong>PLA Glow</strong>, and <strong>PETG-CF</strong> (abrasives grind grooves into the AMS lite funnel and PTFE tubes).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-slate-800 dark:text-slate-200 mb-1">💧 Open-Air Humidity Warning</div>
+              <p class="text-slate-600 dark:text-slate-400">Unlike the enclosed AMS on X1/P1, the <strong>AMS lite is open air</strong>. Unload PETG, TPU, and PVA into airtight dry boxes with desiccant whenever you're done printing (or print a dry-box enclosure mod).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1">Build Plates & Filament Drying Matrix</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Match the right plate and drying schedule to every material.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-1">Textured PEI</div>
+              <p class="text-slate-500 dark:text-slate-400">Stock plate. Best all-rounder for PLA, PETG & TPU. No glue needed. Wash with warm dish soap.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-1">Smooth PEI</div>
+              <p class="text-slate-500 dark:text-slate-400">Mirror-flat bottom. PLA directly; <strong class="text-amber-600 dark:text-amber-300">use glue stick for PETG/TPU</strong> as a release barrier.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+              <div class="font-bold text-slate-900 dark:text-white mb-1">Cool / SuperTack</div>
+              <p class="text-slate-500 dark:text-slate-400">Ultra-high grip at low bed temps (35–45 °C) for PLA & PETG. Saves energy & prevents warping.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 dark:bg-slate-950 text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-3 py-2">Material</th>
+                  <th class="px-3 py-2">Dry Temp</th>
+                  <th class="px-3 py-2">Duration</th>
+                  <th class="px-3 py-2">Moisture Sensitivity</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800/80 text-slate-700 dark:text-slate-300">
+                <tr><td class="px-3 py-2 font-medium">PLA / Matte / Silk / CF</td><td class="px-3 py-2 font-mono">50–55 °C</td><td class="px-3 py-2">4–6 hrs</td><td class="px-3 py-2 text-bambu-600 dark:text-emerald-400">Low (snaps when old)</td></tr>
+                <tr><td class="px-3 py-2 font-medium">PETG / HF / PETG-CF</td><td class="px-3 py-2 font-mono">60–65 °C</td><td class="px-3 py-2">6–8 hrs</td><td class="px-3 py-2 text-amber-600 dark:text-amber-400">High (strings & pops)</td></tr>
+                <tr><td class="px-3 py-2 font-medium">TPU (95A / 85A / AMS)</td><td class="px-3 py-2 font-mono">55–60 °C</td><td class="px-3 py-2">6–8 hrs</td><td class="px-3 py-2 text-amber-600 dark:text-amber-400">High (bubbles & blobs)</td></tr>
+                <tr><td class="px-3 py-2 font-medium">PVA (Water-Soluble)</td><td class="px-3 py-2 font-mono">50–55 °C</td><td class="px-3 py-2">8–12 hrs</td><td class="px-3 py-2 text-rose-600 dark:text-rose-400">Extreme (keep &lt;15% RH)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive First Spool Calibration Checklist -->
+      <div class="bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Interactive New-Spool Calibration Checklist</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Use this when dialing in a new third-party filament brand (Bambu RFID spools auto-load profiles).</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="checklistProgressText" class="text-xs font-bold text-bambu-600 dark:text-emerald-400">0 / 5 completed</span>
+            <button id="resetChecklistBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs text-slate-600 dark:text-slate-300 transition">Reset</button>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden mb-4">
+          <div id="checklistBar" class="h-full bg-gradient-to-r from-bambu-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div id="checklistItems" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: MAINTENANCE GUIDE ================= -->
+    <section id="tab-maintenance" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Complete A1 Maintenance Guide</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Official Bambu Lab care schedule, lubrication rules, and step-by-step procedures to keep your A1 running like day one.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200">
+            <span>⚠️</span> <strong>Golden Rule:</strong> Oil ONLY on X/Y rails • Grease ONLY on Z lead screw • Never WD-40!
+          </div>
+          <a href="https://wiki.bambulab.com/en/a1/maintenance" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-bambu-500/15 hover:bg-bambu-500/25 border border-bambu-500/30 text-xs font-bold text-bambu-700 dark:text-emerald-300 transition">
+            Official Maintenance Wiki ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Frequency Schedule Overview -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/15 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-bambu-700 dark:text-emerald-400 mb-1.5">Before Every Print</div>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Verify build plate is clean & oil-free</li>
+            <li>Clear purge wiper & scraps under bed</li>
+            <li>Glance at nozzle tip & silicone sock</li>
+            <li>Confirm filament spool is dry & untangled</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-sky-500/30 bg-sky-500/5 dark:bg-sky-950/15 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-1.5">Weekly (~100 Hours)</div>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Wash Textured PEI plate (warm water + dish soap)</li>
+            <li>Wipe dust from X/Y rails, fans & air ducts</li>
+            <li>Inspect AMS lite PTFE tubes for kinks/wear</li>
+            <li>Clean rubber nozzle wiper pad</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/15 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1.5">Monthly (~300 Hours)</div>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Clean & oil X & Y linear rails (<strong>Oil Only</strong>)</li>
+            <li>Brush extruder gears & check cutter blade</li>
+            <li>Clean AMS lite 4-in-1 hub & inlet funnels</li>
+            <li>Inspect X/Y belt tension & idler pulleys</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-purple-500/30 bg-purple-500/5 dark:bg-purple-950/15 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400 mb-1.5">Every 2–3 Months / As Needed</div>
+          <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Grease Z-axis lead screws (<strong>Grease</strong>)</li>
+            <li>Replace worn AMS lite PTFE tubes (~2 mo)</li>
+            <li>Swap dull cutter blade or worn nozzle</li>
+            <li>Run full Auto Calibration after servicing</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Expandable Step-by-Step Maintenance Accordions -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3">Step-by-Step Maintenance Procedures</h3>
+        <div id="maintenanceAccordions" class="space-y-3"></div>
+      </div>
+
+      <!-- Interactive Maintenance Log -->
+      <div class="bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Interactive Maintenance Log</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Check off tasks as you complete them—dates and print hours are saved locally in your browser.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+              <span>Print Hours:</span>
+              <input id="printerHoursInput" type="number" min="0" placeholder="e.g. 240" class="w-20 px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-mono text-xs focus:outline-none focus:border-bambu-500" />
+            </label>
+            <span id="maintProgressText" class="text-xs font-bold text-bambu-600 dark:text-emerald-400">0 / 8 done</span>
+            <button id="resetMaintBtn" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs text-slate-600 dark:text-slate-300 transition">Reset</button>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden mb-4">
+          <div id="maintBar" class="h-full bg-gradient-to-r from-bambu-500 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div id="maintLogItems" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 6: TROUBLESHOOTING, TIPS & TRICKS ================= -->
+    <section id="tab-troubleshooting" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Troubleshooting, Fixes & Slicer Pro Tips</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Fast diagnostics for common Bambu Lab A1 & AMS lite issues, plus slicer tricks that save time and filament.</p>
+        </div>
+        <a href="https://wiki.bambulab.com/en/a1/troubleshooting" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bambu-500/15 hover:bg-bambu-500/25 text-bambu-700 dark:text-emerald-300 border border-bambu-500/35 text-xs font-bold transition shrink-0">
+          🩺 Official A1 Troubleshooting Wiki ↗
+        </a>
+      </div>
+
+      <!-- Common Issues & Fixes -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-3">Common A1 Issues & Step-by-Step Fixes</h3>
+        <div id="troubleshootingGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Bambu Studio & A1 Pro Tips -->
+      <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="mb-3">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">A1 & Bambu Studio Pro Tips & Tricks</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Small slicer tweaks that dramatically cut waste, boost strength, and make prints look injection-molded.</p>
+        </div>
+        <div id="proTipsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 7: ACCESSORIES & PRINTABLE ADD-ONS ================= -->
+    <section id="tab-accessories" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Accessories, Maintenance Spares & Add-ons</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Why each accessory matters for your A1's health, how to use it properly, official links, and the best free 3D-printable upgrades.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="accFilterBar">
+          <button data-acc-tier="all" class="acc-pill active">All</button>
+          <button data-acc-tier="maintenance" class="acc-pill">Maintenance Critical</button>
+          <button data-acc-tier="must" class="acc-pill">Day-1 Essentials</button>
+          <button data-acc-tier="recommended" class="acc-pill">Workflow Upgrades</button>
+          <button data-acc-tier="printable" class="acc-pill">3D-Printable Add-ons</button>
+        </div>
+      </div>
+
+      <div id="accessoriesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ================= TAB 8: INTERACTIVE PROJECT FINDER ================= -->
+    <section id="tab-finder" class="tab-panel hidden">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Interactive A1 Project Finder</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Select what your finished print needs to do and get an instant filament, nozzle, plate, and slicer recommendation.</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">I want to print something that is...</p>
+          <div id="finderButtons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <button data-goal="decorative" class="finder-btn">
+              <span class="text-xl">🎨</span><span>Decorative</span>
+            </button>
+            <button data-goal="strong" class="finder-btn">
+              <span class="text-xl">💪</span><span>Strong Everyday</span>
+            </button>
+            <button data-goal="rigid" class="finder-btn">
+              <span class="text-xl">🦾</span><span>Ultra-Stiff</span>
+            </button>
+            <button data-goal="water" class="finder-btn">
+              <span class="text-xl">💧</span><span>Water-Resistant</span>
+            </button>
+            <button data-goal="flexible" class="finder-btn">
+              <span class="text-xl">🤸</span><span>Flexible</span>
+            </button>
+            <button data-goal="heat" class="finder-btn">
+              <span class="text-xl">☀️</span><span>Heat / Car</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="finderResult" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-6 min-h-[220px] flex items-center justify-center text-slate-500 dark:text-slate-400 text-sm">
+          Choose a goal above to see your recommended filament, nozzle, build plate, and Bambu Lab A1 settings.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Filament Deep-Dive Modal -->
+  <div id="filamentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0d131b] shadow-2xl p-5 sm:p-6 relative">
+      <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-300 flex items-center justify-center transition">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-6 mt-10 bg-white/60 dark:bg-slate-950/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div>
+        <strong class="text-slate-700 dark:text-slate-300">Bambu Lab A1 Owner's Hub</strong> • Community reference exclusively for the A1 & AMS lite. Always verify spool labels for exact temperatures.
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="https://wiki.bambulab.com/en/a1" target="_blank" rel="noopener noreferrer" class="hover:text-bambu-600 dark:hover:text-emerald-400 transition">Official A1 Wiki</a>
+        <span>•</span>
+        <a href="https://store.bambulab.com/collections/accessories-for-a1-series" target="_blank" rel="noopener noreferrer" class="hover:text-bambu-600 dark:hover:text-emerald-400 transition">A1 Accessories</a>
+        <span>•</span>
+        <a href="https://store.bambulab.com/collections/filament" target="_blank" rel="noopener noreferrer" class="hover:text-bambu-600 dark:hover:text-emerald-400 transition">Bambu Filaments</a>
+        <span>•</span>
+        <a href="https://makerworld.com/" target="_blank" rel="noopener noreferrer" class="hover:text-bambu-600 dark:hover:text-emerald-400 transition">MakerWorld</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
