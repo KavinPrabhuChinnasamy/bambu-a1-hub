@@ -219,18 +219,18 @@ function renderFilaments() {
 
   tableBody.innerHTML = filtered.map(f => `
     <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-      <td class="px-4 py-3 font-semibold text-slate-900 dark:text-white">
+      <td class="px-3 py-2.5 font-semibold text-slate-900 dark:text-white">
         ${f.name}
-        <div class="text-[11px] font-normal text-slate-500 dark:text-slate-400">${f.family}</div>
+        <div class="text-[10px] font-normal text-slate-500 dark:text-slate-400">${f.family}</div>
       </td>
-      <td class="px-3 py-3 whitespace-nowrap">${getCompatBadge(f.compat, f.compatLabel)}</td>
-      <td class="px-3 py-3 font-mono text-xs text-slate-700 dark:text-slate-200 whitespace-nowrap">${f.strength} / ${f.flex} / ${f.ease}</td>
-      <td class="px-3 py-3 text-slate-700 dark:text-slate-200 whitespace-nowrap">${f.heat}</td>
-      <td class="px-3 py-3 text-slate-600 dark:text-slate-300">${f.nozzle}</td>
-      <td class="px-3 py-3 text-slate-600 dark:text-slate-300">${f.feedPath}</td>
-      <td class="px-3 py-3 font-mono text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">${f.temp}</td>
-      <td class="px-3 py-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">${f.drySpec}</td>
-      <td class="px-3 py-3 text-right whitespace-nowrap">
+      <td class="px-2.5 py-2.5 whitespace-nowrap">${getCompatBadge(f.compat, f.compatLabel)}</td>
+      <td class="px-2.5 py-2.5 font-mono text-[11px] text-slate-700 dark:text-slate-200 whitespace-nowrap">${f.strength}/${f.flex}/${f.ease}</td>
+      <td class="px-2.5 py-2.5 text-slate-700 dark:text-slate-200 whitespace-nowrap">${f.heat}</td>
+      <td class="px-2.5 py-2.5 text-slate-600 dark:text-slate-300">${f.nozzle}</td>
+      <td class="px-2.5 py-2.5 text-slate-600 dark:text-slate-300">${f.feedPath}</td>
+      <td class="px-2.5 py-2.5 font-mono text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">${f.temp}</td>
+      <td class="px-2.5 py-2.5 text-slate-600 dark:text-slate-300 whitespace-nowrap">${f.drySpec.split(' (')[0]}</td>
+      <td class="px-2.5 py-2.5 text-right whitespace-nowrap">
         <button type="button" data-open-filament="${f.id}" class="px-2.5 py-1 rounded-lg bg-bambu-500/15 hover:bg-bambu-500 text-bambu-700 dark:text-emerald-300 hover:text-slate-950 text-xs font-bold transition">Guide</button>
       </td>
     </tr>

@@ -106,7 +106,7 @@
       </div>
 
       <!-- Main Navigation Tabs -->
-      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Main Sections">
+      <nav class="mt-3 flex items-center gap-1 overflow-x-auto lg:flex-wrap lg:overflow-visible pb-1 no-scrollbar" aria-label="Main Sections">
         <button data-tab="overview" class="nav-tab">
           <span>🏠</span> Start & Manuals
         </button>
@@ -130,7 +130,7 @@
           <span class="tab-badge hidden" data-badge="troubleshooting"></span>
         </button>
         <button data-tab="accessories" class="nav-tab">
-          <span>🧰</span> Accessories & Add-ons
+          <span>🧰</span> Accessories
           <span class="tab-badge hidden" data-badge="accessories"></span>
         </button>
         <button data-tab="finder" class="nav-tab">
@@ -294,18 +294,18 @@
 
       <!-- Quick Reference Comparison Table -->
       <div id="filamentTableContainer" class="hidden overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75">
-        <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[980px]">
-          <thead class="bg-slate-100 dark:bg-slate-950/90 text-slate-500 dark:text-slate-400 uppercase text-[11px] tracking-wider border-b border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left text-xs border-collapse min-w-[820px]">
+          <thead class="bg-slate-100 dark:bg-slate-950/90 text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-800">
             <tr>
-              <th class="px-4 py-3.5 font-semibold">Filament</th>
-              <th class="px-3 py-3.5 font-semibold">A1 Status</th>
-              <th class="px-3 py-3.5 font-semibold">Str / Flex / Ease</th>
-              <th class="px-3 py-3.5 font-semibold">Heat</th>
-              <th class="px-3 py-3.5 font-semibold">Nozzle</th>
-              <th class="px-3 py-3.5 font-semibold">Feed Path</th>
-              <th class="px-3 py-3.5 font-semibold">Nozzle / Bed</th>
-              <th class="px-3 py-3.5 font-semibold">Dry Spec</th>
-              <th class="px-3 py-3.5 font-semibold text-right">Details</th>
+              <th class="px-3 py-3 font-semibold">Filament</th>
+              <th class="px-2.5 py-3 font-semibold">A1 Status</th>
+              <th class="px-2.5 py-3 font-semibold">Str/Flex/Ease</th>
+              <th class="px-2.5 py-3 font-semibold">Heat</th>
+              <th class="px-2.5 py-3 font-semibold">Nozzle</th>
+              <th class="px-2.5 py-3 font-semibold">Feed Path</th>
+              <th class="px-2.5 py-3 font-semibold">Nozzle / Bed</th>
+              <th class="px-2.5 py-3 font-semibold">Dry</th>
+              <th class="px-2.5 py-3 font-semibold text-right">Details</th>
             </tr>
           </thead>
           <tbody id="filamentTableBody" class="divide-y divide-slate-200 dark:divide-slate-800/70"></tbody>
