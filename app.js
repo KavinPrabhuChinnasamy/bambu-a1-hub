@@ -905,6 +905,29 @@ function renderPlaybooks() {
       </div>
     </div>
 
+    ${active.visuals && active.visuals.length ? `
+    <!-- Relevant Visual References (only shown when playbook has relevant visuals) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      ${active.visuals.map(v => `
+        <figure class="apple-card overflow-hidden flex flex-col">
+          <div class="relative aspect-video bg-[#0c0c0e] overflow-hidden">
+            <img src="${v.src}" alt="${v.title}" class="w-full h-full object-cover" />
+            <button
+              type="button"
+              data-playbook-lightbox="${v.src}"
+              data-playbook-caption="${v.title} — ${v.caption}"
+              class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/55 hover:bg-black/80 text-white text-xs font-medium border border-white/15 backdrop-blur-md transition"
+            >Expand</button>
+          </div>
+          <figcaption class="p-4 space-y-1">
+            <div class="text-sm font-semibold">${v.title}</div>
+            <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">${v.caption}</p>
+          </figcaption>
+        </figure>
+      `).join('')}
+    </div>
+    ` : ''}
+
     <!-- Bambu Lab A1 Print Settings Grid -->
     <div class="apple-card p-6">
       <div class="flex items-baseline justify-between gap-2 mb-4">
@@ -985,6 +1008,25 @@ function renderPlaybooks() {
       </div>
     </div>
 
+    ${active.references && active.references.length ? `
+    <!-- Relevant Official & Model References -->
+    <div class="space-y-3">
+      <h4 class="text-lg font-bold">References &amp; Resources</h4>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        ${active.references.map(ref => `
+          <a href="${ref.url}" target="_blank" rel="noopener noreferrer" class="apple-card apple-card-hover p-5 flex flex-col gap-2 group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868b]">${ref.tag}</span>
+              <span class="text-xs text-[#86868b] group-hover:text-[#00a843] dark:group-hover:text-[#30d158] transition">↗</span>
+            </div>
+            <div class="font-semibold text-sm group-hover:text-[#00a843] dark:group-hover:text-[#30d158] transition">${ref.title}</div>
+            <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">${ref.desc}</p>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+    ` : ''}
+
     <!-- Editable Personal Notes & Tweaks (Saved in Browser) -->
     <div class="apple-card p-6 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1005,6 +1047,10 @@ function renderPlaybooks() {
   `;
 
   // Wire up Playbook interactions
+  detailEl.querySelectorAll('[data-playbook-lightbox]').forEach(btn => {
+    btn.addEventListener('click', () => openLightbox(btn.dataset.playbookLightbox, btn.dataset.playbookCaption));
+  });
+
   detailEl.querySelectorAll('[data-playbook-status]').forEach(btn => {
     btn.addEventListener('click', () => {
       savedMeta[active.id] = { ...meta, status: btn.dataset.playbookStatus };

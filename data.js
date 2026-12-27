@@ -1359,6 +1359,23 @@ const PROJECT_PLAYBOOKS = [
     difficulty: 'Beginner – Intermediate',
     estimatedTime: '20–30 min hands-on (after print)',
     summary: 'Turn 3D-printed PLA/PETG letters, signs, or keychains into thick, crystal-clear, glass-glazed pieces by wet-sanding smooth and curing Clear UV Craft / Doming Resin under a 365–405 nm UV lamp.',
+    visuals: [
+      {
+        src: 'assets/playbook-uv-letters-hero.jpg',
+        title: 'Before vs. After UV Glaze',
+        caption: 'Left: raw 3D-printed matte PLA showing fine FDM layer lines. Right: wet-sanded and domed with clear UV resin for a glass-like finish.'
+      },
+      {
+        src: 'assets/playbook-uv-workflow.jpg',
+        title: 'Curing & Finishing Setup',
+        caption: '365–405 nm UV LED lamp curing a coated letter alongside clear UV resin, silicone brush, wet/dry sandpaper, and nitrile gloves.'
+      }
+    ],
+    references: [
+      { title: 'Bambu Studio Ironing Guide (Official Wiki)', desc: 'Exact Ironing Speed, Flow, and Line Spacing settings for ultra-smooth flat letter faces before sanding.', url: 'https://wiki.bambulab.com/en/software/bambu-studio/parameter/ironing', tag: 'Official Wiki' },
+      { title: 'Bambu Lab Official PLA Basic & Matte', desc: 'Crisp solid colors that show off clear UV doming glaze cleanly.', url: 'https://store.bambulab.com/collections/bambu-lab-3d-printer-filament', tag: 'Filaments' },
+      { title: 'MakerWorld — 3D Letters & Keychains', desc: 'Browse ready-to-print A1 letter, sign, and keychain models to practice on.', url: 'https://makerworld.com/en/search/models?keyword=3d+letters+keychain', tag: 'Models' }
+    ],
     a1Settings: [
       { label: 'Filament', value: 'PLA Basic or PLA Matte (light or vibrant colors pop best)' },
       { label: 'Nozzle', value: '0.4 mm (or 0.2 mm for tiny <25 mm lettering)' },
