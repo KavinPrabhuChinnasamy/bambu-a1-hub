@@ -1,11 +1,12 @@
 // ================= BAMBU LAB A1 OWNER'S REFERENCE — APPLE HIG APP LOGIC =================
 
-const VALID_TABS = ['overview', 'filaments', 'studio', 'products', 'cheatsheet', 'maintenance', 'troubleshooting', 'accessories', 'finder'];
+const VALID_TABS = ['overview', 'filaments', 'studio', 'playbooks', 'products', 'cheatsheet', 'maintenance', 'troubleshooting', 'accessories', 'finder'];
 
 let state = {
   activeTab: 'overview',
   activeHotspot: 'toolhead',
   activeNozzle: '0.4',
+  activePlaybook: 'uv-glazed-letters',
   studioGoal: 'display',
   studioMaterial: 'pla',
   studioColor: 'multi',
@@ -828,6 +829,236 @@ function renderStudioBuilder() {
   });
 }
 
+// ================= PROJECT PLAYBOOKS (PERSONAL BUILD LOG) =================
+function renderPlaybooks() {
+  const selectorEl = document.getElementById('playbookSelector');
+  const detailEl = document.getElementById('playbookDetail');
+  if (!selectorEl || !detailEl) return;
+
+  const q = state.search.toLowerCase().trim();
+  const filtered = PROJECT_PLAYBOOKS.filter(p => !q || `${p.title} ${p.category} ${p.summary} ${p.steps.map(s => s.title + ' ' + s.detail).join(' ')} ${p.materials.map(m => m.name).join(' ')}`.toLowerCase().includes(q));
+
+  const savedMeta = safeStorageGet('a1_playbooks_meta', {});
+
+  selectorEl.innerHTML = PROJECT_PLAYBOOKS.map(p => {
+    const status = (savedMeta[p.id] && savedMeta[p.id].status) || p.defaultStatus;
+    const isActive = p.id === state.activePlaybook;
+    return `
+      <button type="button" data-select-playbook="${p.id}" class="${isActive ? 'btn-primary' : 'btn-secondary'} text-xs py-2 px-3.5">
+        <span>${p.title}</span>
+        <span class="opacity-75 text-[10px]">• ${status}</span>
+      </button>
+    `;
+  }).join('');
+
+  selectorEl.querySelectorAll('[data-select-playbook]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.activePlaybook = btn.dataset.selectPlaybook;
+      renderPlaybooks();
+    });
+  });
+
+  const active = PROJECT_PLAYBOOKS.find(p => p.id === state.activePlaybook) || PROJECT_PLAYBOOKS[0];
+  if (!active) return 0;
+
+  const meta = savedMeta[active.id] || { status: active.defaultStatus, checks: {}, notes: '' };
+  const totalChecks = active.materials.length + active.steps.length;
+  const doneChecks = [...active.materials, ...active.steps].filter(item => meta.checks && meta.checks[item.id]).length;
+  const pct = totalChecks ? Math.round((doneChecks / totalChecks) * 100) : 0;
+
+  detailEl.innerHTML = `
+    <!-- Playbook Overview Header Card -->
+    <div class="apple-card p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#86868b]">${active.category}</span>
+            <span class="text-[#86868b]">•</span>
+            <span class="text-[11px] text-[#86868b]">${active.difficulty}</span>
+            <span class="text-[#86868b]">•</span>
+            <span class="text-[11px] text-[#86868b]">${active.estimatedTime}</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold">${active.title}</h3>
+          <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] mt-2 leading-relaxed">${active.summary}</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="segmented-group">
+            <button type="button" data-playbook-status="Testing" class="seg-btn ${meta.status === 'Testing' ? 'active' : ''}">Testing</button>
+            <button type="button" data-playbook-status="Dialed In" class="seg-btn ${meta.status === 'Dialed In' ? 'active' : ''}">Dialed In ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div>
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-[#86868b]">Build Checklist Progress</span>
+          <div class="flex items-center gap-3">
+            <span class="font-semibold text-[#00a843] dark:text-[#30d158]">${doneChecks} / ${totalChecks} completed (${pct}%)</span>
+            <button type="button" id="resetPlaybookChecksBtn" class="text-[#86868b] hover:text-current transition">Reset</button>
+          </div>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
+          <div class="h-full bg-[#00a843] dark:bg-[#30d158] transition-all duration-300" style="width:${pct}%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bambu Lab A1 Print Settings Grid -->
+    <div class="apple-card p-6">
+      <div class="flex items-baseline justify-between gap-2 mb-4">
+        <div>
+          <h4 class="text-lg font-bold">Bambu Lab A1 &amp; Bambu Studio Settings</h4>
+          <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6]">Starting print recipe before post-processing.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+        ${active.a1Settings.map(s => `
+          <div class="apple-subsurface p-3.5">
+            <div class="text-[11px] text-[#86868b]">${s.label}</div>
+            <div class="font-semibold mt-0.5 leading-snug">${s.value}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Materials & Tools Checklist -->
+    <div class="apple-card p-6">
+      <h4 class="text-lg font-bold mb-1">Materials &amp; Tools Needed</h4>
+      <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] mb-4">Check off items as you gather them on your workbench.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${active.materials.map(m => {
+          const checked = !!(meta.checks && meta.checks[m.id]);
+          return `
+            <label class="apple-subsurface flex items-start gap-3 p-4 cursor-pointer transition ${checked ? 'opacity-65' : ''}">
+              <input type="checkbox" data-playbook-check="${m.id}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[#30d158] rounded shrink-0" />
+              <div>
+                <div class="text-sm font-semibold ${checked ? 'line-through' : ''}">${m.name}</div>
+                <div class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] mt-0.5 leading-relaxed">${m.detail}</div>
+              </div>
+            </label>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Step-by-Step Build Instructions -->
+    <div class="apple-card p-6">
+      <h4 class="text-lg font-bold mb-1">Step-by-Step Instructions</h4>
+      <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] mb-4">Follow in order and check off each stage as you go.</p>
+      <div class="space-y-3">
+        ${active.steps.map(st => {
+          const checked = !!(meta.checks && meta.checks[st.id]);
+          return `
+            <label class="apple-subsurface flex items-start gap-3.5 p-4 cursor-pointer transition ${checked ? 'opacity-65' : ''}">
+              <input type="checkbox" data-playbook-check="${st.id}" ${checked ? 'checked' : ''} class="mt-1 w-4 h-4 accent-[#30d158] rounded shrink-0" />
+              <div>
+                <div class="text-sm font-semibold ${checked ? 'line-through' : ''}">${st.title}</div>
+                <p class="text-xs sm:text-sm text-[#6e6e73] dark:text-[#a1a1a6] mt-1 leading-relaxed">${st.detail}</p>
+              </div>
+            </label>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Safety & Quick Fixes -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="apple-card p-6">
+        <h4 class="text-lg font-bold mb-3">Safety &amp; Cleanup Rules</h4>
+        <ul class="space-y-2.5 text-xs text-[#6e6e73] dark:text-[#a1a1a6] list-disc list-inside">
+          ${active.safety.map(rule => `<li class="leading-relaxed">${rule}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="apple-card p-6">
+        <h4 class="text-lg font-bold mb-3">If Something Goes Wrong</h4>
+        <div class="space-y-2.5 text-xs">
+          ${active.troubleshooting.map(tr => `
+            <div class="apple-subsurface p-3.5">
+              <div class="font-semibold mb-0.5">${tr.issue}</div>
+              <p class="text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">${tr.fix}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Editable Personal Notes & Tweaks (Saved in Browser) -->
+    <div class="apple-card p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h4 class="text-lg font-bold">My Test Notes &amp; Perfect-Print Tweaks</h4>
+          <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6]">Jot down your exact resin brand, cure time, grit, or A1 slicer tweaks here (auto-saved in your browser). Copy and share whenever you want to permanently update this guide.</p>
+        </div>
+        <button type="button" id="copyPlaybookNotesBtn" class="btn-secondary text-xs">Copy Notes</button>
+      </div>
+      <textarea
+        id="playbookNotesInput"
+        rows="4"
+        placeholder="Example: Used JDiction UV Doming Resin, 220→400→600 wet sand, 2 min UV + 1 min submerged in water = flawless glass finish..."
+        class="w-full p-3.5 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.1] text-xs sm:text-sm placeholder-[#86868b] focus:outline-none focus:border-[#30d158] transition"
+      >${meta.notes || ''}</textarea>
+      <div id="playbookNotesSaved" class="text-[11px] text-[#00a843] dark:text-[#30d158] h-4"></div>
+    </div>
+  `;
+
+  // Wire up Playbook interactions
+  detailEl.querySelectorAll('[data-playbook-status]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      savedMeta[active.id] = { ...meta, status: btn.dataset.playbookStatus };
+      safeStorageSet('a1_playbooks_meta', savedMeta);
+      renderPlaybooks();
+    });
+  });
+
+  detailEl.querySelectorAll('[data-playbook-check]').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const checks = { ...(meta.checks || {}), [cb.dataset.playbookCheck]: cb.checked };
+      savedMeta[active.id] = { ...meta, checks };
+      safeStorageSet('a1_playbooks_meta', savedMeta);
+      renderPlaybooks();
+    });
+  });
+
+  const resetBtn = document.getElementById('resetPlaybookChecksBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      savedMeta[active.id] = { ...meta, checks: {} };
+      safeStorageSet('a1_playbooks_meta', savedMeta);
+      renderPlaybooks();
+    });
+  }
+
+  const notesInput = document.getElementById('playbookNotesInput');
+  const notesSaved = document.getElementById('playbookNotesSaved');
+  if (notesInput) {
+    notesInput.addEventListener('input', () => {
+      savedMeta[active.id] = { ...meta, notes: notesInput.value };
+      safeStorageSet('a1_playbooks_meta', savedMeta);
+      if (notesSaved) {
+        notesSaved.textContent = 'Saved locally';
+        clearTimeout(notesInput._t);
+        notesInput._t = setTimeout(() => { notesSaved.textContent = ''; }, 1400);
+      }
+    });
+  }
+
+  const copyNotesBtn = document.getElementById('copyPlaybookNotesBtn');
+  if (copyNotesBtn) {
+    copyNotesBtn.addEventListener('click', () => {
+      const txt = `Playbook: ${active.title} (${meta.status})\nNotes:\n${notesInput ? notesInput.value : ''}`;
+      navigator.clipboard?.writeText(txt).then(() => {
+        copyNotesBtn.textContent = 'Copied';
+        setTimeout(() => { copyNotesBtn.textContent = 'Copy Notes'; }, 1600);
+      }).catch(() => {});
+    });
+  }
+
+  return filtered.length;
+}
+
 // ================= RENDER PRODUCTS =================
 function renderProducts() {
   const q = state.search.toLowerCase().trim();
@@ -1073,6 +1304,7 @@ function runGlobalSearch() {
   renderFilaments();
   renderFinishes();
   const prodCount = renderProducts();
+  const playbookCount = renderPlaybooks();
   const maintCount = renderMaintenanceAccordions();
   const troubleCount = renderTroubleshooting();
   const accCount = renderAccessories();
@@ -1081,6 +1313,7 @@ function runGlobalSearch() {
   const banner = document.getElementById('searchStatusBanner');
   const counts = {
     filaments: filCount,
+    playbooks: playbookCount,
     products: prodCount,
     maintenance: maintCount,
     troubleshooting: troubleCount,
@@ -1107,7 +1340,7 @@ function runGlobalSearch() {
   banner.classList.remove('hidden');
   document.getElementById('searchStatusText').textContent = `${total} matches for "${q}"`;
 
-  const labels = { filaments: 'Filaments', products: 'What to Print', maintenance: 'Maintenance', troubleshooting: 'Fixes', accessories: 'Accessories' };
+  const labels = { filaments: 'Filaments', playbooks: 'Playbooks', products: 'What to Print', maintenance: 'Maintenance', troubleshooting: 'Fixes', accessories: 'Accessories' };
   document.getElementById('searchQuickJump').innerHTML = Object.entries(counts)
     .filter(([, c]) => c > 0)
     .map(([tab, c]) => `<button type="button" data-jump-tab="${tab}" class="px-2.5 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/[0.1] hover:bg-[#30d158] hover:text-black font-medium transition">${labels[tab]} (${c})</button>`)
@@ -1128,6 +1361,7 @@ function init() {
   renderFilaments();
   renderFinishes();
   renderStudioBuilder();
+  renderPlaybooks();
   renderProducts();
   renderNozzleSelector();
   renderSpoolChecklist();

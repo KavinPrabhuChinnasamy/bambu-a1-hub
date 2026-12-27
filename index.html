@@ -90,6 +90,7 @@
         <button data-tab="overview" class="nav-tab">Overview</button>
         <button data-tab="filaments" class="nav-tab">Filaments <span class="tab-badge hidden" data-badge="filaments"></span></button>
         <button data-tab="studio" class="nav-tab">Bambu Studio</button>
+        <button data-tab="playbooks" class="nav-tab">Playbooks <span class="tab-badge hidden" data-badge="playbooks"></span></button>
         <button data-tab="products" class="nav-tab">What to Print <span class="tab-badge hidden" data-badge="products"></span></button>
         <button data-tab="cheatsheet" class="nav-tab">Nozzles &amp; Plates</button>
         <button data-tab="maintenance" class="nav-tab">Maintenance <span class="tab-badge hidden" data-badge="maintenance"></span></button>
@@ -426,7 +427,22 @@
       </div>
     </section>
 
-    <!-- ================= TAB 4: WHAT TO PRINT ================= -->
+    <!-- ================= TAB 4: PROJECT PLAYBOOKS (PERSONAL BUILD GUIDES) ================= -->
+    <section id="tab-playbooks" class="tab-panel hidden space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#00a843] dark:text-[#30d158] mb-1.5">Build Guides &amp; Learning Log</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Project Playbooks</h2>
+          <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] mt-1.5">Step-by-step recipes for specific 3D print techniques you are mastering. Check off materials and steps as you test, log your notes, and mark a project Dialed In once perfected.</p>
+        </div>
+        <div id="playbookSelector" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <!-- Active Playbook Detail Container -->
+      <div id="playbookDetail" class="space-y-6"></div>
+    </section>
+
+    <!-- ================= TAB 5: WHAT TO PRINT ================= -->
     <section id="tab-products" class="tab-panel hidden space-y-6">
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#00a843] dark:text-[#30d158] mb-1.5">Applications</p>

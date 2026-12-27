@@ -1348,3 +1348,84 @@ const FLUSH_MATRIX = [
   { transition: 'Black / Red → White / Yellow', recommended: '500 – 650 mm³', defaultVal: '~650–800 mm³', why: 'Dark pigments linger in the nozzle—never under-flush here.' },
   { transition: 'PLA ↔ PETG / Support Interface', recommended: '600 – 800 mm³', defaultVal: '~450 mm³', why: 'CRITICAL: Even 1% PETG mixed into PLA weakens layer bonding.' }
 ];
+
+// ================= PROJECT PLAYBOOKS (PERSONAL BUILD GUIDES & LEARNING LOG) =================
+const PROJECT_PLAYBOOKS = [
+  {
+    id: 'uv-glazed-letters',
+    title: 'UV Resin Glazed 3D Letters & Keychains',
+    category: 'Post-Processing & Finishing',
+    defaultStatus: 'Testing',
+    difficulty: 'Beginner – Intermediate',
+    estimatedTime: '20–30 min hands-on (after print)',
+    summary: 'Turn 3D-printed PLA/PETG letters, signs, or keychains into thick, crystal-clear, glass-glazed pieces by wet-sanding smooth and curing Clear UV Craft / Doming Resin under a 365–405 nm UV lamp.',
+    a1Settings: [
+      { label: 'Filament', value: 'PLA Basic or PLA Matte (light or vibrant colors pop best)' },
+      { label: 'Nozzle', value: '0.4 mm (or 0.2 mm for tiny <25 mm lettering)' },
+      { label: 'Layer Height', value: '0.12 – 0.16 mm (less sanding needed)' },
+      { label: 'Wall Loops', value: '3 – 4 walls (so sanding never breaks into infill!)' },
+      { label: 'Top Shell & Infill', value: '5 Top layers • 15–20% Gyroid infill' },
+      { label: 'Ironing', value: 'Top Surfaces ON • 30 mm/s • 15% flow (for flat letters)' },
+      { label: 'Build Plate', value: 'Textured PEI or Smooth PEI (mirror back face)' },
+      { label: 'Seam Position', value: 'Back (keeps front edges crisp)' }
+    ],
+    materials: [
+      { id: 'mat-resin', name: 'Clear UV Craft / Doming Resin', detail: 'Low-viscosity for thin brushed coats; high-viscosity "doming" resin for thick glossy bubble-top letters.' },
+      { id: 'mat-lamp', name: '365–405 nm UV LED Lamp (36W+)', detail: 'A nail-gel UV/LED lamp cures evenly from all angles; a UV torch works for small touches.' },
+      { id: 'mat-sandpaper', name: 'Wet/Dry Sandpaper (220, 400, 600 grit)', detail: 'Always wet-sand PLA so friction heat never melts or gums up the surface.' },
+      { id: 'mat-brush', name: 'Silicone Brush & Toothpicks', detail: 'Cured resin peels right off silicone brushes; toothpicks guide resin cleanly to letter corners.' },
+      { id: 'mat-ppe', name: 'Nitrile Gloves + Ventilated Space', detail: 'Never use latex gloves (resin penetrates latex). Work in a well-ventilated room away from sunny windows.' },
+      { id: 'mat-bubble', name: 'Long Lighter or Low Heat Gun', detail: 'Used for a split-second pass 2–3 inches above wet resin to pop micro-bubbles.' },
+      { id: 'mat-ipa', name: '91–99% Isopropyl Alcohol (IPA) + Paper Towels', detail: 'For cleaning uncured drips and wiping off any post-cure tackiness.' },
+      { id: 'mat-water', name: 'Clear Cup of Plain Water (Pro Trick)', detail: 'Submerging the cured print in water for a final 1-min UV cure blocks oxygen and guarantees a 100% tack-free glass finish.' }
+    ],
+    steps: [
+      {
+        id: 'step-1',
+        title: '1. Print Clean on Your Bambu Lab A1',
+        detail: 'Slice your letters flat-face-up with 0.12–0.16 mm layers, 3–4 wall loops (so sanding never exposes infill), and Top Surface Ironing enabled (30 mm/s, 15% flow). A cleaner print cuts sanding time in half.'
+      },
+      {
+        id: 'step-2',
+        title: '2. Wet-Sand Smooth (220 → 400 → 600 Grit)',
+        detail: 'Dip both the print and sandpaper in water. Start with 220 grit to knock down visible layer lines, move to 400 grit to remove scratches, and finish with 600 grit for a satin-smooth face. Keep it wet so PLA never overheats and gums up.'
+      },
+      {
+        id: 'step-3',
+        title: '3. Rinse & Dry 100% Completely',
+        detail: 'Wash away all sanding dust under running water and pat dry. Wait until the print is completely bone-dry (even tiny moisture trapped in layer pores turns UV resin cloudy).'
+      },
+      {
+        id: 'step-4',
+        title: '4. Apply Clear UV Resin Indoors (Away from Sunlight)',
+        detail: 'Put on nitrile gloves. Keep away from sunny windows (sunlight cures resin on your brush in seconds!). For a full-body coat, brush a very thin even layer (2 thin coats beat 1 thick drippy coat). For flat letter "doming", squeeze a small bead in the center and guide it gently to the edges with a toothpick so surface tension holds a thick glossy dome.'
+      },
+      {
+        id: 'step-5',
+        title: '5. Rest & Pop Micro-Bubbles',
+        detail: 'Let the coated letter sit undisturbed for 1–2 minutes so trapped air bubbles rise to the top. Quickly flick a lighter flame or low heat-gun pass 2–3 inches above the surface for half a second — never linger or you will warp PLA.'
+      },
+      {
+        id: 'step-6',
+        title: '6. Cure Under 365–405 nm UV Light',
+        detail: 'Place under your UV LED lamp for 2–3 minutes. If coating all sides of a 3D letter, flip and cure each face for 2–3 minutes until hard and glossy.'
+      },
+      {
+        id: 'step-7',
+        title: '7. Defeat Tackiness for a True Glass Finish',
+        detail: 'Oxygen in the air can leave the top micron slightly sticky ("oxygen inhibition"). Fix it either by submerging the cured letter in a clear cup of plain water and curing under the UV lamp for 1 extra minute (water blocks oxygen → instant glass hardness), OR by wiping gently with a paper towel dampened with 91–99% IPA.'
+      }
+    ],
+    safety: [
+      'Always wear nitrile gloves when handling uncured UV resin — repeated skin contact can trigger permanent resin allergies.',
+      'Work indoors in a ventilated area away from direct sunlight so resin does not cure prematurely on your tools.',
+      'Never pour uncured UV resin or resin-contaminated water down the sink. Cure leftover drips on paper towels under your UV lamp until completely solid before throwing in the trash.'
+    ],
+    troubleshooting: [
+      { issue: 'Still feels slightly sticky after curing', fix: 'Submerge in a clear cup of water and cure 60 seconds under UV, or wipe with 99% IPA and cure 1 more minute.' },
+      { issue: 'Cloudy / milky finish instead of crystal clear', fix: 'Print was still damp after wet sanding, or resin was cured over dust. Dry completely and wipe clean before coating.' },
+      { issue: 'Drips / pooling on vertical letter sides', fix: 'Coat was applied too thick. Use 2 ultra-thin brushed coats (curing between coats) instead of 1 heavy coat.' },
+      { issue: 'Tiny trapped bubbles inside the glaze', fix: 'Warm the closed resin bottle in a bowl of warm tap water for 5 minutes before use (thins viscosity so bubbles escape easily), then do a quick flame pass before curing.' }
+    ]
+  }
+];
