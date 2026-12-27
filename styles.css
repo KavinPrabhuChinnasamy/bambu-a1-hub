@@ -118,6 +118,15 @@ select option {
   color: var(--text-primary);
 }
 
+/* Sticky first column for mobile comparison table */
+.sticky-spec-col {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  background: var(--bg-surface);
+  box-shadow: 1px 0 0 var(--border-hairline);
+}
+
 /* Smooth Tab Fade */
 .tab-panel {
   animation: appleFade 0.22s cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -166,15 +175,30 @@ select option {
   color: #000000;
 }
 
-/* Apple Segmented Control */
+/* Mobile Nav Edge Fade (cleanly signals horizontal scroll) */
+@media (max-width: 1023px) {
+  .nav-scroll-fade {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+  }
+}
+
+/* Apple Segmented Control (strictly single-row, scrollable on narrow screens) */
 .segmented-group {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 2px;
   padding: 3px;
   border-radius: 12px;
   background: rgba(128, 128, 128, 0.1);
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.segmented-group::-webkit-scrollbar {
+  display: none;
 }
 
 .seg-btn {
@@ -186,6 +210,7 @@ select option {
   transition: all 0.16s ease;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 .seg-btn:hover {
   color: var(--text-primary);

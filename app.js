@@ -99,7 +99,8 @@ function switchTab(tabId, updateHash = true) {
   if (updateHash && window.location.hash !== `#${tabId}`) {
     history.replaceState(null, '', `#${tabId}`);
   }
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
 }
 
 // ================= INTERACTIVE A1 ANATOMY EXPLORER =================
@@ -122,7 +123,7 @@ function renderAnatomyExplorer() {
     <button
       type="button"
       data-hotspot="${h.id}"
-      class="px-2.5 py-1 rounded-full text-[11px] font-medium transition ${
+      class="px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0 transition ${
         h.id === state.activeHotspot
           ? 'bg-[#1d1d1f] dark:bg-white text-white dark:text-black'
           : 'bg-black/[0.05] dark:bg-white/[0.07] text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[var(--text-primary)]'
@@ -181,17 +182,20 @@ function renderNozzleSelector() {
   const n = NOZZLE_SIZES.find(item => item.id === state.activeNozzle) || NOZZLE_SIZES[1];
   document.getElementById('nozzleInspector').innerHTML = `
     <div class="space-y-5">
-      <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-[#141416] border border-white/10 flex items-center justify-center shrink-0" title="Relative orifice scale">
-          <div class="rounded-full bg-[#30d158] transition-all duration-300" style="width:${n.orificePx}px; height:${n.orificePx}px;"></div>
-        </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h3 class="text-lg font-bold font-mono">${n.size} Hotend</h3>
-            <span class="text-xs text-[#86868b]">• ${n.steel}</span>
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-[#141416] border border-white/10 flex items-center justify-center shrink-0" title="Relative orifice scale">
+            <div class="rounded-full bg-[#30d158] transition-all duration-300" style="width:${n.orificePx}px; height:${n.orificePx}px;"></div>
           </div>
-          <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] mt-0.5">Layer heights <strong class="font-mono text-[var(--text-primary)]">${n.layerRange}</strong> — ${n.bestFor}</p>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-lg font-bold font-mono">${n.size} Hotend</h3>
+              <span class="text-xs text-[#86868b]">• ${n.steel}</span>
+            </div>
+            <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] mt-0.5">Layer heights <strong class="font-mono text-[var(--text-primary)]">${n.layerRange}</strong> — ${n.bestFor}</p>
+          </div>
         </div>
+        <a href="https://store.bambulab.com/collections/accessories-for-a1-series" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#00a843] dark:text-[#30d158] hover:underline whitespace-nowrap shrink-0">Shop ↗</a>
       </div>
 
       <div class="grid grid-cols-3 gap-4 text-xs">
@@ -417,20 +421,20 @@ function renderCompareMatrix() {
   ).join('');
 
   wrap.innerHTML = `
-    <table class="w-full text-left text-xs border-collapse min-w-[680px]">
+    <table class="w-full text-left text-xs border-collapse md:table-fixed min-w-[660px]">
       <thead>
         <tr class="border-b border-black/[0.08] dark:border-white/[0.1]">
-          <th class="p-4 w-44 align-bottom text-[10px] font-semibold uppercase tracking-wider text-[#86868b]">
+          <th class="sticky-spec-col p-3.5 sm:p-4 w-36 sm:w-44 align-bottom text-[10px] font-semibold uppercase tracking-wider text-[#86868b]">
             Specification
             ${canAdd ? `<button type="button" id="addCompareColBtn" class="mt-2 block text-[11px] font-semibold text-[#00a843] dark:text-[#30d158] hover:underline">+ Add Filament</button>` : ''}
           </th>
           ${selected.map((f, colIdx) => `
-            <th class="p-4 align-top min-w-[200px]">
+            <th class="p-3.5 sm:p-4 align-top">
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-[#86868b]">Option ${colIdx + 1}</span>
                 ${selected.length > 1 ? `<button type="button" data-remove-col="${colIdx}" class="text-[11px] text-[#86868b] hover:text-rose-500 transition" title="Remove column">✕</button>` : ''}
               </div>
-              <select data-swap-col="${colIdx}" aria-label="Choose filament for column ${colIdx + 1}" class="w-full px-2.5 py-2 rounded-xl bg-black/[0.05] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.12] text-xs font-semibold focus:outline-none focus:border-[#30d158]">
+              <select data-swap-col="${colIdx}" aria-label="Choose filament for column ${colIdx + 1}" class="w-full truncate px-2.5 py-2 rounded-xl bg-black/[0.05] dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.12] text-xs font-semibold focus:outline-none focus:border-[#30d158]">
                 ${colOptions(f.id)}
               </select>
               <div class="flex items-center gap-2 mt-2.5">
@@ -445,8 +449,8 @@ function renderCompareMatrix() {
       <tbody class="divide-y divide-black/[0.05] dark:divide-white/[0.06]">
         ${rows.map(r => `
           <tr class="hover:bg-black/[0.015] dark:hover:bg-white/[0.02]">
-            <td class="p-4 font-semibold text-[#6e6e73] dark:text-[#a1a1a6] align-top">${r.label}</td>
-            ${selected.map(f => `<td class="p-4 align-top leading-relaxed">${r.render(f)}</td>`).join('')}
+            <td class="sticky-spec-col p-3.5 sm:p-4 font-semibold text-[#6e6e73] dark:text-[#a1a1a6] align-top">${r.label}</td>
+            ${selected.map(f => `<td class="p-3.5 sm:p-4 align-top leading-relaxed">${r.render(f)}</td>`).join('')}
           </tr>
         `).join('')}
       </tbody>
@@ -806,10 +810,10 @@ function renderStudioBuilder() {
 
   document.getElementById('flushMatrixBody').innerHTML = FLUSH_MATRIX.map(row => `
     <tr>
-      <td class="px-3.5 py-2.5 font-medium">${row.transition}</td>
-      <td class="px-3.5 py-2.5 font-mono font-semibold text-[#00a843] dark:text-[#30d158] whitespace-nowrap">${row.recommended}</td>
-      <td class="px-3.5 py-2.5 font-mono text-[#86868b] line-through whitespace-nowrap">${row.defaultVal}</td>
-      <td class="px-3.5 py-2.5 text-[#6e6e73] dark:text-[#a1a1a6]">${row.why}</td>
+      <td class="px-2.5 sm:px-3.5 py-2.5 font-medium">${row.transition}</td>
+      <td class="px-2.5 sm:px-3.5 py-2.5 font-mono font-semibold text-[#00a843] dark:text-[#30d158] whitespace-nowrap">${row.recommended}</td>
+      <td class="px-2.5 sm:px-3.5 py-2.5 font-mono text-[#86868b] line-through whitespace-nowrap">${row.defaultVal}</td>
+      <td class="hidden sm:table-cell px-3.5 py-2.5 text-[#6e6e73] dark:text-[#a1a1a6]">${row.why}</td>
     </tr>
   `).join('');
 
@@ -975,7 +979,7 @@ function renderTroubleshooting() {
         </div>
       </div>
       <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6]"><strong class="text-[var(--text-primary)]">Likely Cause:</strong> ${t.causes}</p>
-      <div class="apple-subsurface p-4 text-xs">
+      <div class="apple-subsurface p-4 text-xs flex-1">
         <div class="font-semibold text-[11px] uppercase tracking-wider text-[#86868b] mb-2">Fix Steps</div>
         <ol class="space-y-1.5 text-[#6e6e73] dark:text-[#a1a1a6] list-decimal list-inside">
           ${t.fixes.map(f => `<li class="leading-relaxed">${f}</li>`).join('')}
@@ -1018,7 +1022,7 @@ function renderAccessories() {
         <p>${a.maintenanceImportance}</p>
       </div>
 
-      <div class="apple-subsurface p-3.5 text-xs">
+      <div class="apple-subsurface p-3.5 text-xs flex-1">
         <div class="text-[10px] font-semibold uppercase tracking-wider text-[#86868b] mb-1.5">How to Use</div>
         <ol class="space-y-1.5 text-[#6e6e73] dark:text-[#a1a1a6] list-decimal list-inside">
           ${a.steps.map(s => `<li class="leading-relaxed">${s}</li>`).join('')}
