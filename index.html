@@ -66,7 +66,9 @@
               placeholder="Search ( / )"
               class="w-full pl-8 pr-7 py-1.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] border border-transparent focus:border-black/20 dark:focus:border-white/25 text-xs placeholder-[#86868b] focus:outline-none transition"
             />
-            <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#86868b] hover:text-current text-xs" aria-label="Clear search">✕</button>
+            <button id="clearSearch" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)] hover:text-current p-0.5" aria-label="Clear search">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
           </div>
 
           <button
@@ -115,20 +117,19 @@
 
     <!-- ================= TAB 1: OVERVIEW & INTERACTIVE ANATOMY ================= -->
     <section id="tab-overview" class="tab-panel space-y-10">
-      <!-- Clean Apple-Style Hero Intro -->
+      <!-- Hero Intro -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#00a843] dark:text-[#30d158] mb-2">Owner's Reference • 256 × 256 × 256 mm</p>
-          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]">Bambu Lab A1.</h1>
-          <p class="text-base sm:text-lg text-[#6e6e73] dark:text-[#a1a1a6] mt-3 leading-relaxed">
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]">Bambu Lab A1</h1>
+          <p class="text-base sm:text-lg text-[var(--text-secondary)] mt-3 leading-relaxed">
             Interactive hardware anatomy, exact Bambu Studio profiles, filament guides, maintenance schedules, and official links — all in one place.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a href="https://kavinprabhuchinnasamy.github.io/pencil-name-maker/" target="_blank" rel="noopener noreferrer" class="btn-primary">Pencil Name Maker ↗</a>
-          <a href="https://wiki.bambulab.com/en/a1" target="_blank" rel="noopener noreferrer" class="btn-secondary">Official A1 Wiki ↗</a>
-          <a href="https://wiki.bambulab.com/en/a1/manual/a1-firmware-release-history" target="_blank" rel="noopener noreferrer" class="btn-secondary">Firmware Notes ↗</a>
-          <a href="https://store.bambulab.com/collections/accessories-for-a1-series" target="_blank" rel="noopener noreferrer" class="btn-secondary">A1 Store ↗</a>
+          <a href="https://kavinprabhuchinnasamy.github.io/pencil-name-maker/" target="_blank" rel="noopener noreferrer" class="btn-primary">Pencil Name Maker</a>
+          <a href="https://wiki.bambulab.com/en/a1" target="_blank" rel="noopener noreferrer" class="btn-secondary">Official A1 Wiki</a>
+          <a href="https://wiki.bambulab.com/en/a1/manual/a1-firmware-release-history" target="_blank" rel="noopener noreferrer" class="btn-secondary">Firmware Notes</a>
+          <a href="https://store.bambulab.com/collections/accessories-for-a1-series" target="_blank" rel="noopener noreferrer" class="btn-secondary">A1 Store</a>
         </div>
       </div>
 
@@ -158,19 +159,19 @@
           <div class="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-black/[0.06] dark:border-white/[0.08]">
             <div id="anatomyInspector"></div>
 
-            <!-- Minimalist Filament Compatibility Summary -->
-            <div class="grid grid-cols-3 gap-2 pt-5 mt-6 border-t border-black/[0.06] dark:border-white/[0.08]">
-              <button type="button" data-stat-jump="ideal" class="apple-subsurface p-3 text-center hover:border-[#00a843]/50 transition">
-                <div class="text-xl font-bold text-[#00a843] dark:text-[#30d158]" id="statIdeal">0</div>
-                <div class="text-[11px] text-[#6e6e73] dark:text-[#a1a1a6] mt-0.5">Ideal OOTB</div>
+            <!-- Flat Hairline Filament Compatibility Strip (No Nested Cards) -->
+            <div class="grid grid-cols-3 divide-x divide-black/[0.08] dark:divide-white/[0.08] pt-5 mt-6 border-t border-black/[0.08] dark:border-white/[0.08]">
+              <button type="button" data-stat-jump="ideal" class="px-2 py-1 text-center hover:opacity-80 transition">
+                <div class="text-xl font-bold font-mono text-[var(--accent)]" id="statIdeal">0</div>
+                <div class="text-[11px] text-[var(--text-secondary)] mt-0.5">Ideal OOTB</div>
               </button>
-              <button type="button" data-stat-jump="hardened" class="apple-subsurface p-3 text-center hover:border-amber-500/50 transition">
-                <div class="text-xl font-bold text-amber-500" id="statHardened">0</div>
-                <div class="text-[11px] text-[#6e6e73] dark:text-[#a1a1a6] mt-0.5">Hardened</div>
+              <button type="button" data-stat-jump="hardened" class="px-2 py-1 text-center hover:opacity-80 transition">
+                <div class="text-xl font-bold font-mono text-amber-500" id="statHardened">0</div>
+                <div class="text-[11px] text-[var(--text-secondary)] mt-0.5">Hardened</div>
               </button>
-              <button type="button" data-stat-jump="not-recommended" class="apple-subsurface p-3 text-center hover:border-rose-500/50 transition">
-                <div class="text-xl font-bold text-rose-500" id="statNotRec">0</div>
-                <div class="text-[11px] text-[#6e6e73] dark:text-[#a1a1a6] mt-0.5">Enclosed Only</div>
+              <button type="button" data-stat-jump="not-recommended" class="px-2 py-1 text-center hover:opacity-80 transition">
+                <div class="text-xl font-bold font-mono text-rose-500" id="statNotRec">0</div>
+                <div class="text-[11px] text-[var(--text-secondary)] mt-0.5">Enclosed Only</div>
               </button>
             </div>
           </div>
@@ -195,8 +196,8 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <a href="https://kavinprabhuchinnasamy.github.io/pencil-name-maker/" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Launch Tool ↗</a>
-            <a href="https://github.com/KavinPrabhuChinnasamy/pencil-name-maker" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">GitHub Repo ↗</a>
+            <a href="https://kavinprabhuchinnasamy.github.io/pencil-name-maker/" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Launch Tool</a>
+            <a href="https://github.com/KavinPrabhuChinnasamy/pencil-name-maker" target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">GitHub Repo</a>
           </div>
         </div>
       </div>
@@ -221,7 +222,7 @@
         <div class="apple-card p-6 flex flex-col">
           <div class="flex items-baseline justify-between mb-1">
             <h2 class="text-lg font-bold">Firmware &amp; Software Updates</h2>
-            <a href="https://wiki.bambulab.com/en/a1/manual/a1-firmware-release-history" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[#00a843] dark:text-[#30d158] hover:underline">Release Notes ↗</a>
+            <a href="https://wiki.bambulab.com/en/a1/manual/a1-firmware-release-history" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[var(--accent)] hover:underline">Release Notes</a>
           </div>
           <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] mb-5">Best practices for safe, reliable updates.</p>
           <div class="space-y-3 text-xs flex-1">
@@ -268,14 +269,13 @@
         <div class="relative z-10 w-full bg-gradient-to-t from-black/90 via-black/65 to-black/35 sm:bg-gradient-to-r sm:from-black/82 sm:via-black/50 sm:to-transparent p-5 sm:p-8 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between gap-4">
             <div class="max-w-lg">
-              <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#30d158] mb-1.5">Materials</p>
               <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Filament Library</h2>
               <p class="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">Compare specs at a glance or open any material for exact A1 temperatures, cooling, and watch-outs.</p>
             </div>
             <button type="button" data-lightbox="assets/filaments-showcase.jpg" data-lightbox-caption="Studio comparison of Matte, Dual-Silk, Carbon Fiber, Translucent, Wood-Fill, and Flexible TPU finishes" class="hidden sm:inline-flex px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/80 text-white text-xs font-medium border border-white/15 backdrop-blur-md transition shrink-0">Expand</button>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <a href="https://store.bambulab.com/collections/bambu-lab-3d-printer-filament" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Official Filaments ↗</a>
+            <a href="https://store.bambulab.com/collections/bambu-lab-3d-printer-filament" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Official Filaments</a>
             <button type="button" data-quick-family="PLA" class="px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/80 text-white text-xs font-medium border border-white/15 backdrop-blur-md transition">PLA</button>
             <button type="button" data-quick-family="PETG" class="px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/80 text-white text-xs font-medium border border-white/15 backdrop-blur-md transition">PETG</button>
             <button type="button" data-quick-family="TPU" class="px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/80 text-white text-xs font-medium border border-white/15 backdrop-blur-md transition">TPU</button>
@@ -319,7 +319,7 @@
       <!-- Sticky/Inline Selection Tray (shown when browsing Cards/Table with items selected) -->
       <div id="compareTray" class="hidden apple-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="font-semibold text-[#86868b] uppercase tracking-wider text-[10px]">Comparing:</span>
+          <span class="font-semibold text-[var(--text-secondary)] text-xs">Comparing:</span>
           <div id="compareTrayChips" class="flex flex-wrap items-center gap-1.5"></div>
         </div>
         <div class="flex items-center gap-2">
@@ -334,7 +334,7 @@
       <!-- Quick Ref Table -->
       <div id="filamentTableContainer" class="hidden apple-card overflow-x-auto">
         <table class="w-full text-left text-xs border-collapse min-w-[820px]">
-          <thead class="text-[#86868b] uppercase text-[10px] tracking-wider border-b border-black/[0.06] dark:border-white/[0.08]">
+          <thead class="text-[var(--text-secondary)] text-xs border-b border-black/[0.06] dark:border-white/[0.08]">
             <tr>
               <th class="px-4 py-3.5 font-semibold">Compare</th>
               <th class="px-3 py-3.5 font-semibold">Filament</th>
@@ -388,26 +388,25 @@
     <section id="tab-studio" class="tab-panel hidden space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#00a843] dark:text-[#30d158] mb-1.5">Bambu Studio • Windows App</p>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Slicer Settings &amp; Waste Reduction</h2>
-          <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] mt-1.5">Choose your object, filament, and color setup to get exact starting numbers for every Bambu Studio tab.</p>
+          <p class="text-sm text-[var(--text-secondary)] mt-1.5">Choose your object, filament, and color setup to get exact starting numbers for every Bambu Studio tab.</p>
         </div>
-        <a href="https://bambulab.com/en/download/studio" target="_blank" rel="noopener noreferrer" class="btn-secondary shrink-0">Download Bambu Studio ↗</a>
+        <a href="https://bambulab.com/en/download/studio" target="_blank" rel="noopener noreferrer" class="btn-secondary shrink-0">Download Bambu Studio</a>
       </div>
 
       <!-- 3-Step Configurator Card -->
       <div class="apple-card p-6 sm:p-7 space-y-7">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-[#86868b] mb-3">1. Object Type</div>
+            <div class="text-xs font-semibold text-[var(--text-secondary)] mb-3">1. Object Type</div>
             <div id="studioGoalBtns" class="grid grid-cols-2 gap-2"></div>
           </div>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-[#86868b] mb-3">2. Material</div>
+            <div class="text-xs font-semibold text-[var(--text-secondary)] mb-3">2. Material</div>
             <div id="studioMaterialBtns" class="grid grid-cols-1 gap-2"></div>
           </div>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-[#86868b] mb-3">3. Color Mode</div>
+            <div class="text-xs font-semibold text-[var(--text-secondary)] mb-3">3. Color Mode</div>
             <div id="studioColorBtns" class="grid grid-cols-1 gap-2"></div>
           </div>
         </div>
@@ -459,9 +458,8 @@
     <section id="tab-playbooks" class="tab-panel hidden space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#00a843] dark:text-[#30d158] mb-1.5">Build Guides &amp; Learning Log</p>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Project Playbooks</h2>
-          <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] mt-1.5">Step-by-step recipes for specific 3D print techniques you are mastering. Check off materials and steps as you test, log your notes, and mark a project Dialed In once perfected.</p>
+          <p class="text-sm text-[var(--text-secondary)] mt-1.5">Step-by-step recipes for specific 3D print techniques you are mastering. Check off materials and steps as you test, log your notes, and mark a project Dialed In once perfected.</p>
         </div>
         <div id="playbookSelector" class="flex flex-wrap items-center gap-2"></div>
       </div>
@@ -473,9 +471,8 @@
     <!-- ================= TAB 5: WHAT TO PRINT ================= -->
     <section id="tab-products" class="tab-panel hidden space-y-6">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#00a843] dark:text-[#30d158] mb-1.5">Applications</p>
         <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">What Can I Print?</h2>
-        <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] mt-1.5">Recommended filament, nozzle, and wall/infill recipe by project category.</p>
+        <p class="text-sm text-[var(--text-secondary)] mt-1.5">Recommended filament, nozzle, and wall/infill recipe by project category.</p>
       </div>
       <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
@@ -488,9 +485,8 @@
           <div class="lg:col-span-5 relative bg-[#0c0c0e]">
             <img src="assets/nozzles-plates.jpg" alt="A1 Quick-Swap Hotends and Textured PEI Build Plate" class="w-full h-56 lg:h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-6">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#30d158]">Quick-Swap System</p>
-              <h2 class="text-2xl font-bold text-white mt-0.5">Nozzle Selector</h2>
-              <p class="text-xs text-white/75 mt-1">Compare orifice scale, speed, detail, and safe filaments.</p>
+              <h2 class="text-2xl font-bold text-white">Nozzle Selector</h2>
+              <p class="text-xs text-white/80 mt-1">Compare orifice scale, speed, detail, and safe filaments.</p>
             </div>
             <button type="button" data-lightbox="assets/nozzles-plates.jpg" data-lightbox-caption="A1 Quick-Swap Hotends (0.2–0.8 mm) & Textured PEI Build Plate" class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-black/55 hover:bg-black/75 text-white text-xs font-medium border border-white/15 backdrop-blur-md">Expand</button>
           </div>
@@ -591,15 +587,14 @@
         <div class="relative z-10 w-full bg-gradient-to-r from-black/90 via-black/75 to-black/25 p-5 sm:p-8 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between gap-4">
             <div class="max-w-lg">
-              <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#30d158] mb-1.5">Oil on X/Y Rails • Grease on Z Screw • Never WD-40</p>
               <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Maintenance Schedule</h2>
-              <p class="text-xs sm:text-sm text-white/75 mt-1.5 leading-relaxed">Official Bambu Lab care intervals to keep your A1 accurate and quiet for thousands of hours.</p>
+              <p class="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">Oil on X/Y rails, grease on Z lead screws (never WD-40). Official care intervals for thousands of print hours.</p>
             </div>
             <button type="button" data-lightbox="assets/maintenance-kit.jpg" data-lightbox-caption="A1 Maintenance Essentials: Oil, Grease, Quick-Swap Hotend, Flush Cutters, Deburring Pen & PEI Plate" class="hidden sm:inline-flex px-3 py-1.5 rounded-full bg-black/50 hover:bg-black/75 text-white text-xs font-medium border border-white/15 backdrop-blur-md shrink-0">Expand</button>
           </div>
           <div class="flex flex-wrap gap-2">
-            <a href="https://wiki.bambulab.com/en/a1/maintenance" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Official Maintenance Wiki ↗</a>
-            <a href="https://store.bambulab.com/collections/spare-parts-for-a1-series" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-white/12 hover:bg-white/22 text-white text-xs font-medium backdrop-blur-md transition">A1 Spare Parts ↗</a>
+            <a href="https://wiki.bambulab.com/en/a1/maintenance" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Official Maintenance Wiki</a>
+            <a href="https://store.bambulab.com/collections/spare-parts-for-a1-series" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/12 hover:bg-white/22 text-white text-xs font-medium backdrop-blur-md transition">A1 Spare Parts</a>
           </div>
         </div>
       </div>
@@ -607,8 +602,8 @@
       <!-- Clean 4-Column Schedule -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="apple-card p-5">
-          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#00a843] dark:text-[#30d158] mb-3"><span class="status-dot bg-[#30d158]"></span> Before Every Print</div>
-          <ul class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] space-y-2 list-disc list-inside">
+          <div class="flex items-center gap-2 text-xs font-semibold text-[var(--accent)] mb-3"><span class="status-dot bg-[var(--accent)]"></span> Before Every Print</div>
+          <ul class="text-xs text-[var(--text-secondary)] space-y-2 list-disc list-inside">
             <li>Verify PEI plate is clean &amp; oil-free</li>
             <li>Clear purge wiper &amp; scraps under bed</li>
             <li>Glance at nozzle tip &amp; silicone sock</li>
@@ -616,8 +611,8 @@
           </ul>
         </div>
         <div class="apple-card p-5">
-          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-sky-500 mb-3"><span class="status-dot bg-sky-500"></span> Weekly (~100h)</div>
-          <ul class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] space-y-2 list-disc list-inside">
+          <div class="flex items-center gap-2 text-xs font-semibold text-sky-500 mb-3"><span class="status-dot bg-sky-500"></span> Weekly (~100h)</div>
+          <ul class="text-xs text-[var(--text-secondary)] space-y-2 list-disc list-inside">
             <li>Wash PEI plate (warm water + dish soap)</li>
             <li>Wipe dust from rails, fans &amp; ducts</li>
             <li>Inspect AMS lite PTFE tubes for wear</li>
@@ -625,8 +620,8 @@
           </ul>
         </div>
         <div class="apple-card p-5">
-          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-500 mb-3"><span class="status-dot bg-amber-500"></span> Monthly (~300h)</div>
-          <ul class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] space-y-2 list-disc list-inside">
+          <div class="flex items-center gap-2 text-xs font-semibold text-amber-500 mb-3"><span class="status-dot bg-amber-500"></span> Monthly (~300h)</div>
+          <ul class="text-xs text-[var(--text-secondary)] space-y-2 list-disc list-inside">
             <li>Clean &amp; oil X &amp; Y rails (<strong>Oil Only</strong>)</li>
             <li>Brush extruder gears &amp; check cutter</li>
             <li>Clean AMS 4-in-1 hub &amp; funnels</li>
@@ -634,8 +629,8 @@
           </ul>
         </div>
         <div class="apple-card p-5">
-          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-purple-500 mb-3"><span class="status-dot bg-purple-500"></span> Every 2–3 Months</div>
-          <ul class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] space-y-2 list-disc list-inside">
+          <div class="flex items-center gap-2 text-xs font-semibold text-purple-500 mb-3"><span class="status-dot bg-purple-500"></span> Every 2–3 Months</div>
+          <ul class="text-xs text-[var(--text-secondary)] space-y-2 list-disc list-inside">
             <li>Grease Z-axis lead screws (<strong>Grease</strong>)</li>
             <li>Replace worn PTFE tubes (~2 mo)</li>
             <li>Swap dull cutter or worn nozzle</li>
@@ -677,11 +672,10 @@
     <section id="tab-troubleshooting" class="tab-panel hidden space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#00a843] dark:text-[#30d158] mb-1.5">Diagnostics</p>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Visual Fixes &amp; Pro Tips</h2>
-          <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] mt-1.5">Identify common A1 print defects visually and apply the proven fix.</p>
+          <p class="text-sm text-[var(--text-secondary)] mt-1.5">Identify common A1 print defects visually and apply the proven fix.</p>
         </div>
-        <a href="https://wiki.bambulab.com/en/a1/troubleshooting" target="_blank" rel="noopener noreferrer" class="btn-secondary shrink-0">Official Troubleshooting Wiki ↗</a>
+        <a href="https://wiki.bambulab.com/en/a1/troubleshooting" target="_blank" rel="noopener noreferrer" class="btn-secondary shrink-0">Official Troubleshooting Wiki</a>
       </div>
 
       <div id="troubleshootingGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -702,15 +696,14 @@
         <div class="relative z-10 w-full bg-gradient-to-r from-black/88 via-black/70 to-black/20 p-5 sm:p-8 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between gap-4">
             <div class="max-w-lg">
-              <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#30d158] mb-1.5">Spares &amp; MakerWorld Prints</p>
               <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Accessories &amp; Add-ons</h2>
               <p class="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">Why each tool matters for A1 maintenance, how to use it, and the best free printable upgrades.</p>
             </div>
             <button type="button" data-lightbox="assets/addons-workbench.jpg" data-lightbox-caption="Ideal A1 Maker Desk: Purge Bucket, Filament Dryer, Airtight Dry Boxes & Organized Tools" class="inline-flex px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/80 text-white text-xs font-medium border border-white/15 backdrop-blur-md shrink-0">Expand</button>
           </div>
           <div class="flex flex-wrap gap-2">
-            <a href="https://store.bambulab.com/collections/accessories-for-a1-series" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Official A1 Store ↗</a>
-            <a href="https://makerworld.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-black/55 hover:bg-black/80 text-white text-xs font-medium border border-white/15 backdrop-blur-md transition">MakerWorld ↗</a>
+            <a href="https://store.bambulab.com/collections/accessories-for-a1-series" target="_blank" rel="noopener noreferrer" class="btn-primary text-xs">Official A1 Store</a>
+            <a href="https://makerworld.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-black/55 hover:bg-black/80 text-white text-xs font-medium border border-white/15 backdrop-blur-md transition">MakerWorld</a>
           </div>
         </div>
       </div>
@@ -733,9 +726,8 @@
     <section id="tab-finder" class="tab-panel hidden">
       <div class="max-w-3xl mx-auto space-y-8">
         <div class="text-center">
-          <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#00a843] dark:text-[#30d158] mb-1.5">Decision Tool</p>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Project Finder</h2>
-          <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] mt-1.5">Select what your finished print needs to handle for an instant A1 recommendation.</p>
+          <p class="text-sm text-[var(--text-secondary)] mt-1.5">Select what your finished print needs to handle for an instant A1 recommendation.</p>
         </div>
 
         <div class="apple-card p-6">
@@ -760,24 +752,28 @@
   <!-- Filament Deep-Dive Modal -->
   <div id="filamentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="w-full max-w-2xl max-h-[88dvh] overflow-y-auto overscroll-contain apple-card p-6 sm:p-8 relative" style="box-shadow: var(--shadow-elevated);">
-      <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.1] hover:bg-black/[0.12] dark:hover:bg-white/[0.18] flex items-center justify-center text-xs transition">✕</button>
+      <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.1] hover:bg-black/[0.12] dark:hover:bg-white/[0.18] flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
       <div id="modalContent"></div>
     </div>
   </div>
 
   <!-- Image Lightbox Modal -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Image Zoom Preview">
-    <button id="closeLightboxBtn" type="button" aria-label="Close image preview" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/12 hover:bg-white/22 text-white text-sm flex items-center justify-center transition">✕</button>
+    <button id="closeLightboxBtn" type="button" aria-label="Close image preview" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/12 hover:bg-white/22 text-white flex items-center justify-center transition">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
     <div class="max-w-5xl w-full flex flex-col items-center gap-3">
       <img id="lightboxImg" src="" alt="" class="max-h-[82vh] w-auto rounded-2xl border border-white/10 shadow-2xl object-contain" />
       <p id="lightboxCaption" class="text-xs text-white/70 text-center"></p>
     </div>
   </div>
 
-  <!-- Minimal Apple-Style Footer -->
+  <!-- Footer -->
   <footer class="border-t border-black/[0.06] dark:border-white/[0.08] py-7 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#86868b]">
-      <div>Bambu Lab A1 Owner's Reference • Always verify spool labels for exact temperatures.</div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-tertiary)]">
+      <div>Bambu Lab A1 Owner's Reference — always verify spool labels for exact temperatures.</div>
       <div class="flex flex-wrap items-center gap-4">
         <a href="https://wiki.bambulab.com/en/a1" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition">A1 Wiki</a>
         <a href="https://store.bambulab.com/collections/accessories-for-a1-series" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)] transition">Accessories</a>
