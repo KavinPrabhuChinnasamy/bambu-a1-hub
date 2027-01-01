@@ -62,9 +62,16 @@ function parseMaxTemp(str) {
 // ================= THEME =================
 function initTheme() {
   const saved = safeStorageGet('a1_hub_theme', 'dark');
-  document.documentElement.classList.toggle('dark', saved !== 'light');
+  const syncThemeMeta = isDark => {
+    const meta = document.getElementById('themeMeta');
+    if (meta) meta.setAttribute('content', isDark ? '#0f1218' : '#f4f6f9');
+  };
+  const initialDark = saved !== 'light';
+  document.documentElement.classList.toggle('dark', initialDark);
+  syncThemeMeta(initialDark);
   document.getElementById('themeToggle').addEventListener('click', () => {
     const isDark = document.documentElement.classList.toggle('dark');
+    syncThemeMeta(isDark);
     safeStorageSet('a1_hub_theme', isDark ? 'dark' : 'light');
   });
 }

@@ -2,17 +2,19 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" id="themeMeta" content="#0f1218" />
   <title>Bambu Lab A1 — Owner's Reference</title>
-  <meta name="description" content="Clean, Apple-inspired interactive reference exclusively for the Bambu Lab A1 & AMS lite: interactive printer anatomy, Bambu Studio settings, filaments, nozzles, maintenance, visual fixes, and accessories." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141416'/%3E%3Cpath d='M16 7v18M9 12l7-4.5L23 12M9 20l7 4.5L23 20' stroke='%2330d158' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="Clean, studio-grade interactive reference exclusively for the Bambu Lab A1 & AMS lite: interactive printer anatomy, Bambu Studio settings, filaments, nozzles, maintenance, visual fixes, and accessories." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161a23'/%3E%3Cpath d='M16 7v18M9 12l7-4.5L23 12M9 20l7 4.5L23 20' stroke='%2322c55e' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter & JetBrains Mono fallback for non-Apple OS -->
+  <!-- Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -20,19 +22,20 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Inter', 'system-ui', 'sans-serif'],
-            mono: ['SF Mono', 'JetBrains Mono', 'monospace'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
-            accent: '#30d158',
+            accent: '#22c55e',
           },
         },
       },
     };
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body class="min-h-screen flex flex-col">
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
 
   <!-- Minimal Apple-Style Frosted Header -->
   <header class="sticky top-0 z-40 apple-header">
@@ -108,7 +111,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <main id="mainContent" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
     <!-- ================= TAB 1: OVERVIEW & INTERACTIVE ANATOMY ================= -->
     <section id="tab-overview" class="tab-panel space-y-10">
@@ -736,7 +739,7 @@
         </div>
 
         <div class="apple-card p-6">
-          <p class="text-xs font-semibold uppercase tracking-wider text-[#86868b] mb-3.5">My print needs to be...</p>
+          <p class="text-xs font-semibold text-[#586070] dark:text-[#9aa3b5] mb-3.5">My print needs to be…</p>
           <div id="finderButtons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <button data-goal="decorative" class="finder-btn option-tile text-center font-semibold text-sm py-3.5">Decorative</button>
             <button data-goal="strong" class="finder-btn option-tile text-center font-semibold text-sm py-3.5">Strong Everyday</button>
@@ -756,7 +759,7 @@
 
   <!-- Filament Deep-Dive Modal -->
   <div id="filamentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto apple-card p-6 sm:p-7 relative" style="box-shadow: var(--shadow-elevated);">
+    <div class="w-full max-w-2xl max-h-[88dvh] overflow-y-auto overscroll-contain apple-card p-6 sm:p-8 relative" style="box-shadow: var(--shadow-elevated);">
       <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.1] hover:bg-black/[0.12] dark:hover:bg-white/[0.18] flex items-center justify-center text-xs transition">✕</button>
       <div id="modalContent"></div>
     </div>
